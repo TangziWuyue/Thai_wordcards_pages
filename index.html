@@ -1,185 +1,4033 @@
 <!doctype html>
-<html lang="zh-CN" data-font="sarabun" data-theme="auto">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>泰语组合练习</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1b1b'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23fff'%3E%E0%B8%81%3C/text%3E%3C/svg%3E">
-  <!-- ?v= 是给浏览器看的版本号：页面更新后强制重新取这几个文件。
-       不加的话可能拿到「新的 app.js + 旧的 rules.js」这种组合，
-       新增的函数对不上就会直接报错、整个模式失效。发版时把这个号 +1。 -->
-  <link rel="stylesheet" href="fonts.css?v=64">
-  <link rel="stylesheet" href="fonts-cjk.css?v=64">
-  <link rel="stylesheet" href="style.css?v=64">
-  <!-- 脚本能跑就给 html 加个标记，用来隐藏下面那段「没能运行起来」的提示。
-       放在 head 里执行，正常打开时不会有闪烁；不执行脚本的预览器则会一直显示提示。 -->
-  <script>document.documentElement.classList.add('js');</script>
-</head>
-<body>
-  <main class="app">
-    <!-- 「预览」模式（iOS「文件」App、微信内置预览等）不执行脚本，页面上只会剩静态文字。
-         这段提示默认显示，脚本跑起来后会被隐藏掉。 -->
-    <div class="notice js-fallback">
-      <p class="notice-title">这个页面没能运行起来</p>
-      <p>页面要靠浏览器执行脚本才能显示内容。你现在用的是「预览」，它不执行脚本，所以只看到几个空标题。</p>
-      <p><b>请改用下面任意一种方式打开：</b></p>
-      <ul>
-        <li>电脑：把文件存到桌面，双击它（Windows 选 Chrome 或 Edge，Mac 用 Safari）</li>
-        <li>iPhone：「文件」App 里预览就是这个样子，请改用电脑打开</li>
-        <li>安卓：微信里点「用其他应用打开」→ 选浏览器</li>
-      </ul>
-      <p>不需要联网，也不需要安装字体。</p>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="以泰中雙向辨識、釋義輸入和自評翻卡複習基礎泰語詞彙。"
+    />
+    <title>泰語記憶練習</title>
+    <style>
+@font-face {
+  font-family: "Sarabun";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  ascent-override: 107%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url("data:font/woff2;base64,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") format("woff2");
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: "Sarabun";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  ascent-override: 107%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url("data:font/woff2;base64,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") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light dark;
+  --page: #f5f5f5;
+  --page-deep: #f5f5f5;
+  --surface: #ffffff;
+  --surface-soft: #ececec;
+  --text: #404040;
+  --muted: #6b6b6b;
+  --border: #e5e5e5;
+  --accent: #525252;
+  --accent-strong: #333333;
+  --accent-soft: #ececec;
+  --teal: #525252;
+  --teal-soft: #ececec;
+  --success: #356b49;
+  --success-soft: #e7efe9;
+  --danger: #8a3732;
+  --danger-soft: #f1e5e3;
+  --shadow: none;
+  --thai: "Sarabun", "Noto Sans Thai", sans-serif;
+  --sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--page);
+}
+
+body {
+  min-width: 300px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text);
+  font-family: var(--sans);
+  background: var(--page);
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+button,
+select,
+label,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--text) 38%, transparent);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 26px 0 64px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 28px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  color: var(--page);
+  background: var(--text);
+  font: 500 24px/1 var(--thai);
+}
+
+.brand strong,
+.brand small {
+  display: block;
+}
+
+.brand strong {
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+}
+
+.brand small {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.top-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.top-meta span {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 68%, transparent);
+}
+
+.view {
+  animation: arrive 260ms ease-out;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view {
+    animation: none;
+  }
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+.setup-card,
+.question-card {
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.setup-card {
+  margin-top: 28px;
+  padding: clamp(22px, 4vw, 38px);
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.section-heading h2,
+.method-strip h2 {
+  margin-bottom: 0;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 500;
+}
+
+.pool-count {
+  padding: 7px 11px;
+  border-radius: 999px;
+  color: var(--teal);
+  background: var(--teal-soft);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.setup-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field > span,
+.field legend {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.field select,
+.lesson-picker > summary {
+  width: 100%;
+  min-height: 51px;
+  padding: 0 42px 0 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--surface-soft);
+}
+
+.lesson-picker {
+  position: relative;
+}
+
+.lesson-picker > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+}
+
+.lesson-picker > summary::-webkit-details-marker {
+  display: none;
+}
+
+.lesson-picker > summary::after {
+  content: "+";
+  color: var(--muted);
+}
+
+.lesson-picker[open] > summary::after {
+  content: "−";
+}
+
+.lesson-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 7px);
+  left: 0;
+  width: min(380px, calc(100vw - 48px));
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.lesson-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.lesson-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.lesson-options label {
+  position: relative;
+  cursor: pointer;
+}
+
+.lesson-options input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lesson-options span {
+  display: block;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--muted);
+  background: var(--surface-soft);
+  font-size: 0.82rem;
+}
+
+.lesson-options input:checked + span {
+  border-color: var(--text);
+  color: var(--text);
+  background: var(--surface);
+}
+
+.lesson-options input:focus-visible + span {
+  outline: 3px solid color-mix(in srgb, var(--text) 38%, transparent);
+  outline-offset: 2px;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.segmented label {
+  position: relative;
+  cursor: pointer;
+}
+
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segmented span {
+  display: grid;
+  min-height: 51px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  background: var(--surface-soft);
+  font-size: 0.9rem;
+}
+
+.segmented input:checked + span {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: var(--teal-soft);
+  font-weight: 600;
+}
+
+.segmented input:focus-visible + span {
+  outline: 3px solid color-mix(in srgb, var(--text) 38%, transparent);
+  outline-offset: 3px;
+}
+
+.start-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.check-control {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.check-control input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--teal);
+}
+
+.check-control small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.button,
+.text-button {
+  border: 0;
+  cursor: pointer;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  font-weight: 600;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--text) 28%, var(--border));
+}
+
+.button:disabled,
+.button:disabled:hover {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.button-primary {
+  border-color: var(--teal);
+  color: var(--page);
+  background: var(--teal);
+}
+
+.button-primary:hover {
+  border-color: var(--teal);
+  background: color-mix(in srgb, var(--teal) 88%, black);
+}
+
+.text-button {
+  padding: 8px;
+  color: var(--muted);
+  background: transparent;
+}
+
+.text-button:hover {
+  color: var(--text);
+}
+
+.method-strip {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.55fr) minmax(0, 1.45fr);
+  gap: 40px;
+  align-items: start;
+  padding: 52px 8px 10px;
+}
+
+.method-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.method-list li {
+  padding-top: 14px;
+  border-top: 2px solid var(--border);
+}
+
+.method-list span,
+.method-list strong,
+.method-list small {
+  display: block;
+}
+
+.method-list span {
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.method-list strong {
+  margin-top: 22px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.method-list small {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.session-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  margin: 12px 4px 24px;
+}
+
+.session-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 9px;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.progress-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.progress-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 240ms ease;
+}
+
+.session-actions {
+  display: flex;
+  gap: 2px;
+}
+
+.question-card {
+  width: min(780px, 100%);
+  min-height: 540px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 54px);
+}
+
+.question-head,
+.question-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mode-pill {
+  padding: 7px 11px;
+  border-radius: 999px;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.lesson-label {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.question-title {
+  max-width: 100%;
+  margin: 42px 0 30px;
+  font-family: var(--thai);
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.question-title.is-chinese {
+  font-family: var(--sans);
+  font-size: clamp(2rem, 6vw, 3.7rem);
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+}
+
+.question-hint {
+  min-height: 26px;
+  margin-bottom: 34px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.answer-area {
+  min-height: 142px;
+  transition: opacity 160ms ease;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.choice-button {
+  display: grid;
+  min-height: 68px;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  color: var(--text);
+  background: var(--surface-soft);
+  text-align: left;
+  cursor: pointer;
+}
+
+.choice-button:hover:not(:disabled) {
+  border-color: var(--teal);
+}
+
+.choice-button .choice-key {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.choice-button.is-correct {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+
+.choice-button.is-wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.choice-button:disabled {
+  cursor: default;
+}
+
+.choice-button .thai-option {
+  font-family: var(--thai);
+  font-size: 1.2rem;
+}
+
+.typing-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+.typing-row input {
+  min-width: 0;
+  min-height: 54px;
+  padding: 0 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--surface-soft);
+  font-size: 1rem;
+}
+
+.secondary-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.feedback {
+  margin-top: 24px;
+  padding: 18px;
+  border-radius: 14px;
+  line-height: 1.55;
+}
+
+.feedback.is-correct {
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+.feedback.is-wrong {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.feedback strong,
+.feedback span {
+  display: block;
+}
+
+.feedback span {
+  margin-top: 5px;
+  color: var(--text);
+}
+
+.feedback .roman {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.question-footer {
+  min-height: 54px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  justify-content: flex-end;
+}
+
+.question-footer > span {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.flash-card {
+  display: grid;
+  min-height: 154px;
+  place-items: center;
+  padding: 22px;
+  border: 1px dashed color-mix(in srgb, var(--teal) 45%, var(--border));
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--teal-soft) 58%, var(--surface));
+  text-align: center;
+}
+
+.flash-card strong {
+  display: block;
+  color: var(--teal);
+  font-family: var(--thai);
+  font-size: clamp(1.55rem, 5vw, 2.5rem);
+  font-weight: 500;
+}
+
+.flash-card p {
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+
+.flash-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.summary-head {
+  padding: 54px 8px 34px;
+}
+
+.summary-head h1 {
+  margin-bottom: 16px;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.summary-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  background: var(--border);
+  box-shadow: none;
+}
+
+.summary-stats div {
+  display: flex;
+  min-height: 128px;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 22px;
+  background: var(--surface);
+}
+
+.summary-stats strong {
+  font-size: clamp(1.8rem, 4.4vw, 3rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-stats span {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.review-section {
+  margin-top: 36px;
+  padding-top: 4px;
+}
+
+.review-list {
+  display: grid;
+  gap: 9px;
+}
+
+.review-item {
+  display: grid;
+  grid-template-columns: minmax(90px, 0.4fr) minmax(150px, 0.6fr) minmax(110px, 0.45fr);
+  align-items: center;
+  gap: 18px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+}
+
+.review-item strong {
+  font-family: var(--thai);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.review-item span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: min(100% - 24px, 640px);
+    padding-top: 18px;
+  }
+
+  .topbar {
+    padding-bottom: 16px;
+  }
+
+  .top-meta {
+    display: none;
+  }
+
+  .setup-grid,
+  .method-strip,
+  .choice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-menu {
+    position: static;
+    width: 100%;
+    margin-top: 7px;
+  }
+
+  .start-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  .method-strip {
+    gap: 24px;
+    padding-top: 38px;
+  }
+
+  .method-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .session-toolbar {
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+
+  .session-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+
+  .question-card {
+    min-height: 480px;
+    border-radius: 18px;
+  }
+
+  .question-title {
+    margin-top: 38px;
+  }
+
+  .typing-row {
+    grid-template-columns: 1fr;
+  }
+
+  .question-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .question-footer > span {
+    display: none;
+  }
+
+  .summary-stats div {
+    min-height: 96px;
+    padding: 14px;
+  }
+
+  .review-item {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 420px) {
+  .method-list {
+    grid-template-columns: 1fr;
+  }
+
+  .question-card {
+    padding: 22px 18px;
+  }
+
+  .question-title {
+    font-size: 2.25rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #171717;
+    --page-deep: #171717;
+    --surface: #262626;
+    --surface-soft: #333333;
+    --text: #e5e5e5;
+    --muted: #a3a3a3;
+    --border: #404040;
+    --accent: #a3a3a3;
+    --accent-strong: #d4d4d4;
+    --accent-soft: #333333;
+    --teal: #e5e5e5;
+    --teal-soft: #333333;
+    --success: #79bb91;
+    --success-soft: #21392a;
+    --danger: #e5958e;
+    --danger-soft: #3b2826;
+    --shadow: none;
+  }
+
+  .button-primary {
+    color: var(--page);
+    background: var(--text);
+  }
+
+  .brand-mark {
+    color: var(--page);
+  }
+
+  .choice-button .choice-key {
+    color: var(--muted);
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="回到首頁">
+          <span class="brand-mark" aria-hidden="true">ก</span>
+          <span>
+            <strong>泰語記憶練習</strong>
+            <small>基礎泰語（一）</small>
+          </span>
+        </a>
+      </header>
+
+      <main>
+        <section id="start-view" class="view">
+          <section class="setup-card" aria-labelledby="setup-title">
+            <div class="section-heading">
+              <h2 id="setup-title">設定這一輪</h2>
+              <span id="pool-count" class="pool-count"></span>
+            </div>
+
+            <div class="setup-grid">
+              <div class="field">
+                <span>課程範圍</span>
+                <details id="lesson-picker" class="lesson-picker">
+                  <summary id="lesson-summary">全部 14 課</summary>
+                  <div class="lesson-menu">
+                    <div class="lesson-actions">
+                      <button id="lesson-all" class="text-button" type="button">全選</button>
+                      <button id="lesson-clear" class="text-button" type="button">清空</button>
+                    </div>
+                    <div class="lesson-options" aria-label="選擇課程">
+                      <label><input type="checkbox" name="lesson" value="1" aria-label="第 1 課" checked><span>第 1 課</span></label>
+                      <label><input type="checkbox" name="lesson" value="2" aria-label="第 2 課" checked><span>第 2 課</span></label>
+                      <label><input type="checkbox" name="lesson" value="3" aria-label="第 3 課" checked><span>第 3 課</span></label>
+                      <label><input type="checkbox" name="lesson" value="4" aria-label="第 4 課" checked><span>第 4 課</span></label>
+                      <label><input type="checkbox" name="lesson" value="5" aria-label="第 5 課" checked><span>第 5 課</span></label>
+                      <label><input type="checkbox" name="lesson" value="6" aria-label="第 6 課" checked><span>第 6 課</span></label>
+                      <label><input type="checkbox" name="lesson" value="7" aria-label="第 7 課" checked><span>第 7 課</span></label>
+                      <label><input type="checkbox" name="lesson" value="8" aria-label="第 8 課" checked><span>第 8 課</span></label>
+                      <label><input type="checkbox" name="lesson" value="9" aria-label="第 9 課" checked><span>第 9 課</span></label>
+                      <label><input type="checkbox" name="lesson" value="10" aria-label="第 10 課" checked><span>第 10 課</span></label>
+                      <label><input type="checkbox" name="lesson" value="11" aria-label="第 11 課" checked><span>第 11 課</span></label>
+                      <label><input type="checkbox" name="lesson" value="12" aria-label="第 12 課" checked><span>第 12 課</span></label>
+                      <label><input type="checkbox" name="lesson" value="13" aria-label="第 13 課" checked><span>第 13 課</span></label>
+                      <label><input type="checkbox" name="lesson" value="14" aria-label="第 14 課" checked><span>第 14 課</span></label>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <fieldset class="field">
+                <legend>課程順序</legend>
+                <div class="segmented">
+                  <label>
+                    <input type="radio" name="order" value="mixed" checked />
+                    <span>全部混合</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="order" value="sequence" />
+                    <span>按課次</span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="start-row">
+              <label class="check-control">
+                <input id="roman-toggle" type="checkbox" checked />
+                <span>答案後顯示羅馬注音</span>
+              </label>
+              <button id="start-button" class="button button-primary" type="button">
+                開始訓練
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </section>
+        </section>
+
+        <section id="session-view" class="view" hidden>
+          <div class="session-toolbar">
+            <div class="session-progress">
+              <div class="session-labels">
+                <span id="session-scope">全部 14 課</span>
+                <span id="question-count">第 1 / 50 題</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <span id="progress-fill"></span>
+              </div>
+            </div>
+            <div class="session-actions">
+              <button id="finish-button" class="text-button" type="button">結束</button>
+            </div>
+          </div>
+
+          <article class="question-card" aria-labelledby="question-title">
+            <div class="question-head">
+              <span id="question-kicker" class="mode-pill">泰文 → 中文</span>
+              <span id="lesson-label" class="lesson-label"></span>
+            </div>
+            <h1 id="question-title" class="question-title"></h1>
+            <div id="answer-area" class="answer-area"></div>
+            <div id="feedback" class="feedback" aria-live="polite" hidden></div>
+            <div class="question-footer">
+              <button id="next-button" class="button button-primary" type="button" hidden>
+                下一題
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <section id="summary-view" class="view" hidden>
+          <div class="summary-head">
+            <h1 id="summary-title">本輪完成</h1>
+          </div>
+
+          <div class="summary-stats">
+            <div><strong id="summary-correct">0</strong><span>正確</span></div>
+            <div><strong id="summary-accuracy">0%</strong><span>正確率</span></div>
+          </div>
+
+          <section id="review-section" class="review-section" hidden>
+            <div class="section-heading">
+              <h2>錯題</h2>
+              <span id="review-count" class="pool-count"></span>
+            </div>
+            <div id="review-list" class="review-list"></div>
+          </section>
+
+          <div class="summary-actions">
+            <button id="review-button" class="button" type="button" hidden>複習錯題</button>
+            <button id="restart-button" class="button button-primary" type="button">
+              再練一輪
+            </button>
+            <button id="home-button" class="text-button" type="button">回到設定</button>
+          </div>
+        </section>
+      </main>
     </div>
 
-    <header class="head">
-      <div class="head-row">
-        <h1>泰语组合练习</h1>
-        <a class="head-link" href="tutorial.html">拼读教学 →</a>
+    <script>
+window.THAI_VOCAB = [
+  {
+    "id": 0,
+    "lesson": 1,
+    "thai": "ตา",
+    "meaning": "眼睛、外祖父",
+    "roman": "tāa"
+  },
+  {
+    "id": 1,
+    "lesson": 1,
+    "thai": "ปี",
+    "meaning": "年、岁",
+    "roman": "pīi"
+  },
+  {
+    "id": 2,
+    "lesson": 1,
+    "thai": "ดู",
+    "meaning": "看",
+    "roman": "dūu"
+  },
+  {
+    "id": 3,
+    "lesson": 1,
+    "thai": "อา",
+    "meaning": "叔叔、姑姑",
+    "roman": "āa"
+  },
+  {
+    "id": 4,
+    "lesson": 1,
+    "thai": "ตี",
+    "meaning": "打、敲击",
+    "roman": "tīi"
+  },
+  {
+    "id": 5,
+    "lesson": 1,
+    "thai": "ดี",
+    "meaning": "好",
+    "roman": "dīi"
+  },
+  {
+    "id": 6,
+    "lesson": 1,
+    "thai": "ปู",
+    "meaning": "螃蟹",
+    "roman": "pūu"
+  },
+  {
+    "id": 7,
+    "lesson": 1,
+    "thai": "กะปิ",
+    "meaning": "虾酱",
+    "roman": "kà-pì"
+  },
+  {
+    "id": 8,
+    "lesson": 1,
+    "thai": "ตะปู",
+    "meaning": "钉子",
+    "roman": "tà-pūu"
+  },
+  {
+    "id": 9,
+    "lesson": 1,
+    "thai": "กา",
+    "meaning": "乌鸦",
+    "roman": "kāa"
+  },
+  {
+    "id": 10,
+    "lesson": 1,
+    "thai": "ปา",
+    "meaning": "投、掷",
+    "roman": "pāa"
+  },
+  {
+    "id": 11,
+    "lesson": 1,
+    "thai": "จะ",
+    "meaning": "将要",
+    "roman": "jà"
+  },
+  {
+    "id": 12,
+    "lesson": 1,
+    "thai": "กะ",
+    "meaning": "估计",
+    "roman": "kà"
+  },
+  {
+    "id": 13,
+    "lesson": 1,
+    "thai": "ดุ",
+    "meaning": "凶、责怪",
+    "roman": "dù"
+  },
+  {
+    "id": 14,
+    "lesson": 2,
+    "thai": "จำ",
+    "meaning": "记",
+    "roman": "jām"
+  },
+  {
+    "id": 15,
+    "lesson": 2,
+    "thai": "ไป",
+    "meaning": "去",
+    "roman": "pāi"
+  },
+  {
+    "id": 16,
+    "lesson": 2,
+    "thai": "เตะ",
+    "meaning": "踢",
+    "roman": "tè"
+  },
+  {
+    "id": 17,
+    "lesson": 2,
+    "thai": "ดำ",
+    "meaning": "黑",
+    "roman": "dām"
+  },
+  {
+    "id": 18,
+    "lesson": 2,
+    "thai": "ตำ",
+    "meaning": "捣、舂",
+    "roman": "tām"
+  },
+  {
+    "id": 19,
+    "lesson": 2,
+    "thai": "ดีใจ",
+    "meaning": "高兴",
+    "roman": "dīi-jāi"
+  },
+  {
+    "id": 20,
+    "lesson": 2,
+    "thai": "ไอ",
+    "meaning": "咳嗽",
+    "roman": "āi"
+  },
+  {
+    "id": 21,
+    "lesson": 2,
+    "thai": "เอา",
+    "meaning": "拿",
+    "roman": "āo"
+  },
+  {
+    "id": 22,
+    "lesson": 2,
+    "thai": "เเกะ",
+    "meaning": "绵羊",
+    "roman": "kàe"
+  },
+  {
+    "id": 23,
+    "lesson": 2,
+    "thai": "ใจ",
+    "meaning": "心",
+    "roman": "jāi"
+  },
+  {
+    "id": 24,
+    "lesson": 2,
+    "thai": "เบา",
+    "meaning": "轻",
+    "roman": "bāo"
+  },
+  {
+    "id": 25,
+    "lesson": 2,
+    "thai": "เกาะ",
+    "meaning": "岛",
+    "roman": "kò"
+  },
+  {
+    "id": 26,
+    "lesson": 2,
+    "thai": "เตา",
+    "meaning": "炉灶",
+    "roman": "tāo"
+  },
+  {
+    "id": 27,
+    "lesson": 2,
+    "thai": "เดา",
+    "meaning": "猜测",
+    "roman": "dāo"
+  },
+  {
+    "id": 28,
+    "lesson": 3,
+    "thai": "โต๊ะ",
+    "meaning": "桌子",
+    "roman": "tó"
+  },
+  {
+    "id": 29,
+    "lesson": 3,
+    "thai": "ป้า",
+    "meaning": "伯母、大娘",
+    "roman": "pâa"
+  },
+  {
+    "id": 30,
+    "lesson": 3,
+    "thai": "ไก่",
+    "meaning": "鸡",
+    "roman": "kài"
+  },
+  {
+    "id": 31,
+    "lesson": 3,
+    "thai": "โกโก้",
+    "meaning": "可可",
+    "roman": "kōo-kôo"
+  },
+  {
+    "id": 32,
+    "lesson": 3,
+    "thai": "กี่",
+    "meaning": "几",
+    "roman": "kìi"
+  },
+  {
+    "id": 33,
+    "lesson": 3,
+    "thai": "เเก่",
+    "meaning": "年长的；给",
+    "roman": "kàe"
+  },
+  {
+    "id": 34,
+    "lesson": 3,
+    "thai": "เป่า",
+    "meaning": "吹",
+    "roman": "pào"
+  },
+  {
+    "id": 35,
+    "lesson": 3,
+    "thai": "เก้าอี้",
+    "meaning": "椅子",
+    "roman": "kâo-îi"
+  },
+  {
+    "id": 36,
+    "lesson": 3,
+    "thai": "ได้",
+    "meaning": "得到、可以",
+    "roman": "dâai"
+  },
+  {
+    "id": 37,
+    "lesson": 3,
+    "thai": "เก้า",
+    "meaning": "九",
+    "roman": "kâo"
+  },
+  {
+    "id": 38,
+    "lesson": 3,
+    "thai": "ปู่",
+    "meaning": "祖父",
+    "roman": "pùu"
+  },
+  {
+    "id": 39,
+    "lesson": 3,
+    "thai": "เก่า",
+    "meaning": "旧的",
+    "roman": "kào"
+  },
+  {
+    "id": 40,
+    "lesson": 3,
+    "thai": "ป่า",
+    "meaning": "树林",
+    "roman": "pàa"
+  },
+  {
+    "id": 41,
+    "lesson": 3,
+    "thai": "ปี่",
+    "meaning": "笛子",
+    "roman": "pìi"
+  },
+  {
+    "id": 42,
+    "lesson": 4,
+    "thai": "ไข่ไก่",
+    "meaning": "鸡蛋",
+    "roman": "khài-kài"
+  },
+  {
+    "id": 43,
+    "lesson": 4,
+    "thai": "สี",
+    "meaning": "颜色",
+    "roman": "sĭi"
+  },
+  {
+    "id": 44,
+    "lesson": 4,
+    "thai": "สี่",
+    "meaning": "四",
+    "roman": "sìi"
+  },
+  {
+    "id": 45,
+    "lesson": 4,
+    "thai": "หอ",
+    "meaning": "楼、楼房",
+    "roman": "hŏo"
+  },
+  {
+    "id": 46,
+    "lesson": 4,
+    "thai": "เขา",
+    "meaning": "他",
+    "roman": "khăo"
+  },
+  {
+    "id": 47,
+    "lesson": 4,
+    "thai": "ขา",
+    "meaning": "腿",
+    "roman": "khăa"
+  },
+  {
+    "id": 48,
+    "lesson": 4,
+    "thai": "ให้",
+    "meaning": "给",
+    "roman": "hâi"
+  },
+  {
+    "id": 49,
+    "lesson": 4,
+    "thai": "เข้าใจ",
+    "meaning": "明白",
+    "roman": "khâo-jāi"
+  },
+  {
+    "id": 50,
+    "lesson": 4,
+    "thai": "ถ้า",
+    "meaning": "如果",
+    "roman": "thâa"
+  },
+  {
+    "id": 51,
+    "lesson": 4,
+    "thai": "ถู",
+    "meaning": "擦、抹",
+    "roman": "thŭu"
+  },
+  {
+    "id": 52,
+    "lesson": 4,
+    "thai": "ห้า",
+    "meaning": "五",
+    "roman": "hâa"
+  },
+  {
+    "id": 53,
+    "lesson": 4,
+    "thai": "หา",
+    "meaning": "找",
+    "roman": "hăa"
+  },
+  {
+    "id": 54,
+    "lesson": 4,
+    "thai": "ไผ่",
+    "meaning": "竹子",
+    "roman": "phài"
+  },
+  {
+    "id": 55,
+    "lesson": 4,
+    "thai": "เข้า",
+    "meaning": "进入",
+    "roman": "khâo"
+  },
+  {
+    "id": 56,
+    "lesson": 4,
+    "thai": "ผ้า",
+    "meaning": "布",
+    "roman": "phâa"
+  },
+  {
+    "id": 57,
+    "lesson": 4,
+    "thai": "หู",
+    "meaning": "耳朵",
+    "roman": "hŭu"
+  },
+  {
+    "id": 58,
+    "lesson": 4,
+    "thai": "ใส่",
+    "meaning": "穿、戴",
+    "roman": "sài"
+  },
+  {
+    "id": 59,
+    "lesson": 4,
+    "thai": "ขอ",
+    "meaning": "请求",
+    "roman": "khŏo"
+  },
+  {
+    "id": 60,
+    "lesson": 4,
+    "thai": "ขู่",
+    "meaning": "威胁",
+    "roman": "khùu"
+  },
+  {
+    "id": 61,
+    "lesson": 4,
+    "thai": "ฝา",
+    "meaning": "盖子",
+    "roman": "făa"
+  },
+  {
+    "id": 62,
+    "lesson": 5,
+    "thai": "คือ",
+    "meaning": "是",
+    "roman": "khūee"
+  },
+  {
+    "id": 63,
+    "lesson": 5,
+    "thai": "ไฟฟ้า",
+    "meaning": "电",
+    "roman": "fāi-fáa"
+  },
+  {
+    "id": 64,
+    "lesson": 5,
+    "thai": "ใบชา",
+    "meaning": "茶叶",
+    "roman": "bāi-chāa"
+  },
+  {
+    "id": 65,
+    "lesson": 5,
+    "thai": "พ่อ",
+    "meaning": "爸爸",
+    "roman": "phôo"
+  },
+  {
+    "id": 66,
+    "lesson": 5,
+    "thai": "เธอ",
+    "meaning": "她、你",
+    "roman": "thēr"
+  },
+  {
+    "id": 67,
+    "lesson": 5,
+    "thai": "ภาษา",
+    "meaning": "语言",
+    "roman": "phāa-săa"
+  },
+  {
+    "id": 68,
+    "lesson": 5,
+    "thai": "ฟ้า",
+    "meaning": "天空、蓝色",
+    "roman": "fáa"
+  },
+  {
+    "id": 69,
+    "lesson": 5,
+    "thai": "ทำ",
+    "meaning": "做",
+    "roman": "thām"
+  },
+  {
+    "id": 70,
+    "lesson": 5,
+    "thai": "แพะ",
+    "meaning": "山羊",
+    "roman": "pháe"
+  },
+  {
+    "id": 71,
+    "lesson": 5,
+    "thai": "ชื่อ",
+    "meaning": "名字",
+    "roman": "chûee"
+  },
+  {
+    "id": 72,
+    "lesson": 5,
+    "thai": "ซื้อ",
+    "meaning": "买",
+    "roman": "súee"
+  },
+  {
+    "id": 73,
+    "lesson": 5,
+    "thai": "พี่",
+    "meaning": "哥哥、姐姐",
+    "roman": "phîi"
+  },
+  {
+    "id": 74,
+    "lesson": 5,
+    "thai": "คะ/ค่ะ",
+    "meaning": "语尾助词(女性)",
+    "roman": "khá/khâ"
+  },
+  {
+    "id": 75,
+    "lesson": 5,
+    "thai": "ใช้",
+    "meaning": "使用",
+    "roman": "chái"
+  },
+  {
+    "id": 76,
+    "lesson": 5,
+    "thai": "ภาษาไทย",
+    "meaning": "泰语",
+    "roman": "phāa-săa-thāi"
+  },
+  {
+    "id": 77,
+    "lesson": 5,
+    "thai": "คู่",
+    "meaning": "对、双",
+    "roman": "khûu"
+  },
+  {
+    "id": 78,
+    "lesson": 5,
+    "thai": "ใช่",
+    "meaning": "是的",
+    "roman": "châi"
+  },
+  {
+    "id": 79,
+    "lesson": 5,
+    "thai": "คำ",
+    "meaning": "字、词",
+    "roman": "khām"
+  },
+  {
+    "id": 80,
+    "lesson": 6,
+    "thai": "นาฬิกา",
+    "meaning": "钟表",
+    "roman": "nāa-lí-kāa"
+  },
+  {
+    "id": 81,
+    "lesson": 6,
+    "thai": "เรา",
+    "meaning": "我们",
+    "roman": "rāo"
+  },
+  {
+    "id": 82,
+    "lesson": 6,
+    "thai": "นี่",
+    "meaning": "这",
+    "roman": "nîi"
+  },
+  {
+    "id": 83,
+    "lesson": 6,
+    "thai": "อะไร",
+    "meaning": "什么",
+    "roman": "à-rāi"
+  },
+  {
+    "id": 84,
+    "lesson": 6,
+    "thai": "มา",
+    "meaning": "来",
+    "roman": "māa"
+  },
+  {
+    "id": 85,
+    "lesson": 6,
+    "thai": "มี",
+    "meaning": "有",
+    "roman": "mīi"
+  },
+  {
+    "id": 86,
+    "lesson": 6,
+    "thai": "น้ำ",
+    "meaning": "水",
+    "roman": "náam"
+  },
+  {
+    "id": 87,
+    "lesson": 6,
+    "thai": "ไม่ใช่",
+    "meaning": "不是",
+    "roman": "mâi-châi"
+  },
+  {
+    "id": 88,
+    "lesson": 6,
+    "thai": "ใบไม้",
+    "meaning": "树叶",
+    "roman": "bāi-máai"
+  },
+  {
+    "id": 89,
+    "lesson": 6,
+    "thai": "ทำไม",
+    "meaning": "为什么",
+    "roman": "thām-māi"
+  },
+  {
+    "id": 90,
+    "lesson": 6,
+    "thai": "ทีวี",
+    "meaning": "电视",
+    "roman": "thīi-wīi"
+  },
+  {
+    "id": 91,
+    "lesson": 6,
+    "thai": "และ",
+    "meaning": "和、与",
+    "roman": "láe"
+  },
+  {
+    "id": 92,
+    "lesson": 6,
+    "thai": "แม่",
+    "meaning": "妈妈",
+    "roman": "mâe"
+  },
+  {
+    "id": 93,
+    "lesson": 6,
+    "thai": "น้า",
+    "meaning": "小舅、小姨",
+    "roman": "náa"
+  },
+  {
+    "id": 94,
+    "lesson": 6,
+    "thai": "นี้",
+    "meaning": "这个",
+    "roman": "níi"
+  },
+  {
+    "id": 95,
+    "lesson": 6,
+    "thai": "มือ",
+    "meaning": "手",
+    "roman": "mūee"
+  },
+  {
+    "id": 96,
+    "lesson": 6,
+    "thai": "ไม่",
+    "meaning": "不、没",
+    "roman": "mâi"
+  },
+  {
+    "id": 97,
+    "lesson": 6,
+    "thai": "รู้",
+    "meaning": "知道",
+    "roman": "rúu"
+  },
+  {
+    "id": 98,
+    "lesson": 6,
+    "thai": "น้ำชา",
+    "meaning": "茶",
+    "roman": "náam-chāa"
+  },
+  {
+    "id": 99,
+    "lesson": 6,
+    "thai": "ธุระ",
+    "meaning": "事情",
+    "roman": "thú-rá"
+  },
+  {
+    "id": 100,
+    "lesson": 6,
+    "thai": "ใน",
+    "meaning": "在…里面",
+    "roman": "nāi"
+  },
+  {
+    "id": 101,
+    "lesson": 6,
+    "thai": "ช้า",
+    "meaning": "迟",
+    "roman": "cháa"
+  },
+  {
+    "id": 102,
+    "lesson": 6,
+    "thai": "ม้า",
+    "meaning": "马",
+    "roman": "máa"
+  },
+  {
+    "id": 103,
+    "lesson": 6,
+    "thai": "งา",
+    "meaning": "芝麻",
+    "roman": "ngāa"
+  },
+  {
+    "id": 104,
+    "lesson": 7,
+    "thai": "ตั๋ว",
+    "meaning": "票",
+    "roman": "tŭa"
+  },
+  {
+    "id": 105,
+    "lesson": 7,
+    "thai": "ย่า",
+    "meaning": "祖母",
+    "roman": "yâa"
+  },
+  {
+    "id": 106,
+    "lesson": 7,
+    "thai": "วัว",
+    "meaning": "黄牛",
+    "roman": "wūa"
+  },
+  {
+    "id": 107,
+    "lesson": 7,
+    "thai": "เสื้อผ้า",
+    "meaning": "衣服",
+    "roman": "sûea-phâa"
+  },
+  {
+    "id": 108,
+    "lesson": 7,
+    "thai": "เชื่อ",
+    "meaning": "相信",
+    "roman": "chûea"
+  },
+  {
+    "id": 109,
+    "lesson": 7,
+    "thai": "ว่า",
+    "meaning": "连词",
+    "roman": "wâa"
+  },
+  {
+    "id": 110,
+    "lesson": 7,
+    "thai": "มะละกอ",
+    "meaning": "木瓜",
+    "roman": "má-lá-kōo"
+  },
+  {
+    "id": 111,
+    "lesson": 7,
+    "thai": "เสือ",
+    "meaning": "老虎",
+    "roman": "sŭea"
+  },
+  {
+    "id": 112,
+    "lesson": 7,
+    "thai": "มัว",
+    "meaning": "模糊不清",
+    "roman": "mūa"
+  },
+  {
+    "id": 113,
+    "lesson": 7,
+    "thai": "เนื้อ",
+    "meaning": "牛肉",
+    "roman": "núea"
+  },
+  {
+    "id": 114,
+    "lesson": 7,
+    "thai": "เพื่อ",
+    "meaning": "为了",
+    "roman": "phûea"
+  },
+  {
+    "id": 115,
+    "lesson": 7,
+    "thai": "เรือ",
+    "meaning": "船",
+    "roman": "rūea"
+  },
+  {
+    "id": 116,
+    "lesson": 7,
+    "thai": "หัว",
+    "meaning": "头",
+    "roman": "hŭa"
+  },
+  {
+    "id": 117,
+    "lesson": 7,
+    "thai": "ตัว",
+    "meaning": "只、个",
+    "roman": "tūa"
+  },
+  {
+    "id": 118,
+    "lesson": 7,
+    "thai": "หี่นี่",
+    "meaning": "这里",
+    "roman": "thîi-nîi"
+  },
+  {
+    "id": 119,
+    "lesson": 7,
+    "thai": "ชั่ว",
+    "meaning": "恶行",
+    "roman": "chûa"
+  },
+  {
+    "id": 120,
+    "lesson": 7,
+    "thai": "มะเขือ",
+    "meaning": "茄子",
+    "roman": "má-khŭea"
+  },
+  {
+    "id": 121,
+    "lesson": 7,
+    "thai": "เลีย",
+    "meaning": "舔",
+    "roman": "līa"
+  },
+  {
+    "id": 122,
+    "lesson": 7,
+    "thai": "ผัวเมีย",
+    "meaning": "夫妻(口语)",
+    "roman": "phŭa-mīa"
+  },
+  {
+    "id": 123,
+    "lesson": 7,
+    "thai": "หัวเราะ",
+    "meaning": "笑",
+    "roman": "hŭa-ró"
+  },
+  {
+    "id": 124,
+    "lesson": 7,
+    "thai": "เมื่อ",
+    "meaning": "当…时、在…时",
+    "roman": "mûea"
+  },
+  {
+    "id": 125,
+    "lesson": 7,
+    "thai": "เมื่อเช้า",
+    "meaning": "今早",
+    "roman": "mûea-cháo"
+  },
+  {
+    "id": 126,
+    "lesson": 8,
+    "thai": "เยอะแยะ",
+    "meaning": "多",
+    "roman": "yér-yáe"
+  },
+  {
+    "id": 127,
+    "lesson": 8,
+    "thai": "ราคา",
+    "meaning": "价格",
+    "roman": "rāa-khāa"
+  },
+  {
+    "id": 128,
+    "lesson": 8,
+    "thai": "สาลี่",
+    "meaning": "雪梨",
+    "roman": "săa-lîi"
+  },
+  {
+    "id": 129,
+    "lesson": 8,
+    "thai": "กาแฟ",
+    "meaning": "咖啡",
+    "roman": "kāa-fāe"
+  },
+  {
+    "id": 130,
+    "lesson": 8,
+    "thai": "เบื่อ",
+    "meaning": "厌烦",
+    "roman": "bùea"
+  },
+  {
+    "id": 131,
+    "lesson": 8,
+    "thai": "ซาลาเปา",
+    "meaning": "包子",
+    "roman": "sāa-lāa-pāo"
+  },
+  {
+    "id": 132,
+    "lesson": 8,
+    "thai": "เชื่อใจ",
+    "meaning": "相信",
+    "roman": "chûea-jāi"
+  },
+  {
+    "id": 133,
+    "lesson": 8,
+    "thai": "เวลา",
+    "meaning": "时间",
+    "roman": "wēe-lāa"
+  },
+  {
+    "id": 134,
+    "lesson": 8,
+    "thai": "นาฬิกาข้อมือ",
+    "meaning": "手表",
+    "roman": "nāa-lí-kāa-khôo-mūee"
+  },
+  {
+    "id": 135,
+    "lesson": 8,
+    "thai": "สีเทา",
+    "meaning": "灰色",
+    "roman": "sĭi-thāo"
+  },
+  {
+    "id": 136,
+    "lesson": 8,
+    "thai": "ลำไย",
+    "meaning": "龙眼",
+    "roman": "lām-yāi"
+  },
+  {
+    "id": 137,
+    "lesson": 8,
+    "thai": "เงาะ",
+    "meaning": "红毛丹",
+    "roman": "ngó"
+  },
+  {
+    "id": 138,
+    "lesson": 8,
+    "thai": "รอ",
+    "meaning": "等待",
+    "roman": "rōo"
+  },
+  {
+    "id": 139,
+    "lesson": 8,
+    "thai": "บัว",
+    "meaning": "荷花",
+    "roman": "būa"
+  },
+  {
+    "id": 140,
+    "lesson": 8,
+    "thai": "มิน่าเล่า",
+    "meaning": "怪不得",
+    "roman": "mí-nâa-lâo"
+  },
+  {
+    "id": 141,
+    "lesson": 8,
+    "thai": "แน่ใจ",
+    "meaning": "肯定",
+    "roman": "nâe-jāi"
+  },
+  {
+    "id": 142,
+    "lesson": 8,
+    "thai": "เมื่อตะกี้",
+    "meaning": "刚才",
+    "roman": "mûea-tà-kîi"
+  },
+  {
+    "id": 143,
+    "lesson": 9,
+    "thai": "คุณ",
+    "meaning": "你(尊称)",
+    "roman": "khūn"
+  },
+  {
+    "id": 144,
+    "lesson": 9,
+    "thai": "ชื่อเล่น",
+    "meaning": "小名",
+    "roman": "chûee-lên"
+  },
+  {
+    "id": 145,
+    "lesson": 9,
+    "thai": "คน",
+    "meaning": "人、个",
+    "roman": "khōn"
+  },
+  {
+    "id": 146,
+    "lesson": 9,
+    "thai": "โรงเรียน",
+    "meaning": "学校",
+    "roman": "rōong-rīan"
+  },
+  {
+    "id": 147,
+    "lesson": 9,
+    "thai": "ผม",
+    "meaning": "我(男性)",
+    "roman": "phŏm"
+  },
+  {
+    "id": 148,
+    "lesson": 9,
+    "thai": "นั่น",
+    "meaning": "那",
+    "roman": "nân"
+  },
+  {
+    "id": 149,
+    "lesson": 9,
+    "thai": "วิชา",
+    "meaning": "科目",
+    "roman": "wí-chāa"
+  },
+  {
+    "id": 150,
+    "lesson": 9,
+    "thai": "แผนที่",
+    "meaning": "地图",
+    "roman": "phăen-thîi"
+  },
+  {
+    "id": 151,
+    "lesson": 9,
+    "thai": "ของ",
+    "meaning": "的",
+    "roman": "khŏong"
+  },
+  {
+    "id": 152,
+    "lesson": 9,
+    "thai": "สอง",
+    "meaning": "二",
+    "roman": "sŏong"
+  },
+  {
+    "id": 153,
+    "lesson": 9,
+    "thai": "ครับ",
+    "meaning": "语尾助词(女性)",
+    "roman": "khráp"
+  },
+  {
+    "id": 154,
+    "lesson": 9,
+    "thai": "บ้าง",
+    "meaning": "一些",
+    "roman": "bâang"
+  },
+  {
+    "id": 155,
+    "lesson": 9,
+    "thai": "ข้าว",
+    "meaning": "饭",
+    "roman": "khâao"
+  },
+  {
+    "id": 156,
+    "lesson": 9,
+    "thai": "ดิฉัน",
+    "meaning": "我(女性)",
+    "roman": "dì-chăn"
+  },
+  {
+    "id": 157,
+    "lesson": 9,
+    "thai": "เป็น",
+    "meaning": "是",
+    "roman": "pēn"
+  },
+  {
+    "id": 158,
+    "lesson": 9,
+    "thai": "เรียน",
+    "meaning": "学习",
+    "roman": "rīan"
+  },
+  {
+    "id": 159,
+    "lesson": 9,
+    "thai": "ห้องเรียน",
+    "meaning": "课室",
+    "roman": "hôong-rīan"
+  },
+  {
+    "id": 160,
+    "lesson": 9,
+    "thai": "เมือง",
+    "meaning": "国家、城市",
+    "roman": "mūeang"
+  },
+  {
+    "id": 161,
+    "lesson": 9,
+    "thai": "โน่น",
+    "meaning": "那(远指)",
+    "roman": "nôon"
+  },
+  {
+    "id": 162,
+    "lesson": 9,
+    "thai": "จีน",
+    "meaning": "中国",
+    "roman": "jīin"
+  },
+  {
+    "id": 163,
+    "lesson": 9,
+    "thai": "อาหาร",
+    "meaning": "饭菜、食物",
+    "roman": "āa-hăan"
+  },
+  {
+    "id": 164,
+    "lesson": 9,
+    "thai": "น้อง",
+    "meaning": "弟弟、妹妹",
+    "roman": "nóong"
+  },
+  {
+    "id": 165,
+    "lesson": 9,
+    "thai": "สาม",
+    "meaning": "三",
+    "roman": "săam"
+  },
+  {
+    "id": 166,
+    "lesson": 9,
+    "thai": "เดิน",
+    "meaning": "走路",
+    "roman": "dērn"
+  },
+  {
+    "id": 167,
+    "lesson": 9,
+    "thai": "กิน",
+    "meaning": "吃",
+    "roman": "kīn"
+  },
+  {
+    "id": 168,
+    "lesson": 9,
+    "thai": "โรงอาหาร",
+    "meaning": "食堂",
+    "roman": "rōong-āa-hăan"
+  },
+  {
+    "id": 169,
+    "lesson": 10,
+    "thai": "นักศึกษา",
+    "meaning": "大学生",
+    "roman": "nák-sùek-săa"
+  },
+  {
+    "id": 170,
+    "lesson": 10,
+    "thai": "เซี่ยงไฮ้",
+    "meaning": "上海",
+    "roman": "sîang-hâai"
+  },
+  {
+    "id": 171,
+    "lesson": 10,
+    "thai": "ปักกิ่ง",
+    "meaning": "北京",
+    "roman": "pàk-kìng"
+  },
+  {
+    "id": 172,
+    "lesson": 10,
+    "thai": "ที่",
+    "meaning": "地方；关系副词",
+    "roman": "thîi"
+  },
+  {
+    "id": 173,
+    "lesson": 10,
+    "thai": "ทุก",
+    "meaning": "每",
+    "roman": "thúk"
+  },
+  {
+    "id": 174,
+    "lesson": 10,
+    "thai": "จาก",
+    "meaning": "来自",
+    "roman": "jàak"
+  },
+  {
+    "id": 175,
+    "lesson": 10,
+    "thai": "ฮกเกี้ยน",
+    "meaning": "福建",
+    "roman": "hók-kîan"
+  },
+  {
+    "id": 176,
+    "lesson": 10,
+    "thai": "บางคน",
+    "meaning": "有些人",
+    "roman": "bāang-khōn"
+  },
+  {
+    "id": 177,
+    "lesson": 10,
+    "thai": "ต่าง",
+    "meaning": "ๆ 各个、各种",
+    "roman": "tàang tàang"
+  },
+  {
+    "id": 178,
+    "lesson": 10,
+    "thai": "แล้ว",
+    "meaning": "那么；了",
+    "roman": "láeo"
+  },
+  {
+    "id": 179,
+    "lesson": 10,
+    "thai": "ต่าง",
+    "meaning": "都",
+    "roman": "tàang"
+  },
+  {
+    "id": 180,
+    "lesson": 10,
+    "thai": "สวัสดี",
+    "meaning": "你好",
+    "roman": "sà-wàt-dīi"
+  },
+  {
+    "id": 181,
+    "lesson": 10,
+    "thai": "ยินดี",
+    "meaning": "高兴",
+    "roman": "yīn-dīi"
+  },
+  {
+    "id": 182,
+    "lesson": 10,
+    "thai": "รัก",
+    "meaning": "爱",
+    "roman": "rák"
+  },
+  {
+    "id": 183,
+    "lesson": 10,
+    "thai": "เมืองไทย",
+    "meaning": "泰国",
+    "roman": "mūeang-thāi"
+  },
+  {
+    "id": 184,
+    "lesson": 10,
+    "thai": "นามสกุล",
+    "meaning": "姓氏",
+    "roman": "nāam-sà-kūn"
+  },
+  {
+    "id": 185,
+    "lesson": 10,
+    "thai": "หอพัก",
+    "meaning": "宿舍",
+    "roman": "hŏo-phák"
+  },
+  {
+    "id": 186,
+    "lesson": 10,
+    "thai": "ทำงาน",
+    "meaning": "工作",
+    "roman": "thām-ngāan"
+  },
+  {
+    "id": 187,
+    "lesson": 10,
+    "thai": "น้องสาว",
+    "meaning": "妹妹",
+    "roman": "nóong-săao"
+  },
+  {
+    "id": 188,
+    "lesson": 10,
+    "thai": "ผู้ชาย",
+    "meaning": "男性",
+    "roman": "phûu-chāai"
+  },
+  {
+    "id": 189,
+    "lesson": 10,
+    "thai": "ฟัง",
+    "meaning": "听",
+    "roman": "fāng"
+  },
+  {
+    "id": 190,
+    "lesson": 10,
+    "thai": "ก็",
+    "meaning": "就",
+    "roman": "kôo"
+  },
+  {
+    "id": 191,
+    "lesson": 10,
+    "thai": "ชอบ",
+    "meaning": "喜欢",
+    "roman": "chôop"
+  },
+  {
+    "id": 192,
+    "lesson": 10,
+    "thai": "ขอโทษ",
+    "meaning": "对不起",
+    "roman": "khŏo-thôot"
+  },
+  {
+    "id": 193,
+    "lesson": 10,
+    "thai": "ขอบคุณ",
+    "meaning": "谢谢",
+    "roman": "khòop-khūn"
+  },
+  {
+    "id": 194,
+    "lesson": 10,
+    "thai": "ท่าน",
+    "meaning": "您、他(尊称)",
+    "roman": "thân"
+  },
+  {
+    "id": 195,
+    "lesson": 10,
+    "thai": "เมืองจีน",
+    "meaning": "中国",
+    "roman": "mūeang-jīin"
+  },
+  {
+    "id": 196,
+    "lesson": 10,
+    "thai": "เช่นเดียวกัน",
+    "meaning": "同样",
+    "roman": "chêen-dīao-kān"
+  },
+  {
+    "id": 197,
+    "lesson": 10,
+    "thai": "ซัก",
+    "meaning": "(搓)洗",
+    "roman": "sák"
+  },
+  {
+    "id": 198,
+    "lesson": 10,
+    "thai": "ห้องพัก",
+    "meaning": "宿舍",
+    "roman": "hôong-phák"
+  },
+  {
+    "id": 199,
+    "lesson": 10,
+    "thai": "น้องชาย",
+    "meaning": "弟弟",
+    "roman": "nóong-chāai"
+  },
+  {
+    "id": 200,
+    "lesson": 10,
+    "thai": "ต้อง",
+    "meaning": "必须",
+    "roman": "tôong"
+  },
+  {
+    "id": 201,
+    "lesson": 10,
+    "thai": "ได้ยิน",
+    "meaning": "听见",
+    "roman": "dâai-yīn"
+  },
+  {
+    "id": 202,
+    "lesson": 11,
+    "thai": "ไหม",
+    "meaning": "吗",
+    "roman": "măi"
+  },
+  {
+    "id": 203,
+    "lesson": 11,
+    "thai": "กับข้าว",
+    "meaning": "饭菜",
+    "roman": "kàp-khâao"
+  },
+  {
+    "id": 204,
+    "lesson": 11,
+    "thai": "มาก",
+    "meaning": "很",
+    "roman": "mâak"
+  },
+  {
+    "id": 205,
+    "lesson": 11,
+    "thai": "นั้น",
+    "meaning": "那",
+    "roman": "nán"
+  },
+  {
+    "id": 206,
+    "lesson": 11,
+    "thai": "ล่ะ",
+    "meaning": "呢",
+    "roman": "lâ"
+  },
+  {
+    "id": 207,
+    "lesson": 11,
+    "thai": "หนู",
+    "meaning": "我、你",
+    "roman": "nŭu"
+  },
+  {
+    "id": 208,
+    "lesson": 11,
+    "thai": "ญี่ปุ่น",
+    "meaning": "日本",
+    "roman": "yîi-pùn"
+  },
+  {
+    "id": 209,
+    "lesson": 11,
+    "thai": "อินโดเนเซีย",
+    "meaning": "印尼",
+    "roman": "īn-dōo-nīi-sīa"
+  },
+  {
+    "id": 210,
+    "lesson": 11,
+    "thai": "ไหหลำ",
+    "meaning": "海南",
+    "roman": "hăi-lăm"
+  },
+  {
+    "id": 211,
+    "lesson": 11,
+    "thai": "เสฉวน",
+    "meaning": "四川",
+    "roman": "sĕe-chŭan"
+  },
+  {
+    "id": 212,
+    "lesson": 11,
+    "thai": "เชียงใหม่",
+    "meaning": "清迈",
+    "roman": "chīang-mài"
+  },
+  {
+    "id": 213,
+    "lesson": 11,
+    "thai": "หอสมุด",
+    "meaning": "图书馆",
+    "roman": "hŏo-sà-mùt"
+  },
+  {
+    "id": 214,
+    "lesson": 11,
+    "thai": "อากาศ",
+    "meaning": "天气",
+    "roman": "āa-kàat"
+  },
+  {
+    "id": 215,
+    "lesson": 11,
+    "thai": "ปีหน้า",
+    "meaning": "明年",
+    "roman": "pīi-nâa"
+  },
+  {
+    "id": 216,
+    "lesson": 11,
+    "thai": "อยาก",
+    "meaning": "想",
+    "roman": "yàak"
+  },
+  {
+    "id": 217,
+    "lesson": 11,
+    "thai": "อ่าน",
+    "meaning": "读、看",
+    "roman": "àan"
+  },
+  {
+    "id": 218,
+    "lesson": 11,
+    "thai": "หนัง",
+    "meaning": "电影",
+    "roman": "năng"
+  },
+  {
+    "id": 219,
+    "lesson": 11,
+    "thai": "สอน",
+    "meaning": "教",
+    "roman": "sŏon"
+  },
+  {
+    "id": 220,
+    "lesson": 11,
+    "thai": "เท่าไร",
+    "meaning": "多少",
+    "roman": "thâo-rāi"
+  },
+  {
+    "id": 221,
+    "lesson": 11,
+    "thai": "อยู่",
+    "meaning": "在",
+    "roman": "yùu"
+  },
+  {
+    "id": 222,
+    "lesson": 11,
+    "thai": "อร่อย",
+    "meaning": "美味的",
+    "roman": "à-ròoi"
+  },
+  {
+    "id": 223,
+    "lesson": 11,
+    "thai": "ตั้งใจ",
+    "meaning": "打算",
+    "roman": "tâng-jāi"
+  },
+  {
+    "id": 224,
+    "lesson": 11,
+    "thai": "ส่วน",
+    "meaning": "至于",
+    "roman": "sùan"
+  },
+  {
+    "id": 225,
+    "lesson": 11,
+    "thai": "โน้น",
+    "meaning": "那（远指）",
+    "roman": "nóon"
+  },
+  {
+    "id": 226,
+    "lesson": 11,
+    "thai": "ไหน",
+    "meaning": "哪里",
+    "roman": "năi"
+  },
+  {
+    "id": 227,
+    "lesson": 11,
+    "thai": "เวียดนาม",
+    "meaning": "越南",
+    "roman": "wîat-nāam"
+  },
+  {
+    "id": 228,
+    "lesson": 11,
+    "thai": "เกาหลี",
+    "meaning": "韩国",
+    "roman": "kāo-lĭi"
+  },
+  {
+    "id": 229,
+    "lesson": 11,
+    "thai": "อาหรับ",
+    "meaning": "阿拉伯",
+    "roman": "āa-ràp"
+  },
+  {
+    "id": 230,
+    "lesson": 11,
+    "thai": "กวางสี",
+    "meaning": "广西",
+    "roman": "kwāang-sĭi"
+  },
+  {
+    "id": 231,
+    "lesson": 11,
+    "thai": "กวางโจว",
+    "meaning": "广州",
+    "roman": "kwāang-jōo"
+  },
+  {
+    "id": 232,
+    "lesson": 11,
+    "thai": "ทาน",
+    "meaning": "吃",
+    "roman": "thāan"
+  },
+  {
+    "id": 233,
+    "lesson": 11,
+    "thai": "ผู้หญิง",
+    "meaning": "女性",
+    "roman": "phûu-yĭng"
+  },
+  {
+    "id": 234,
+    "lesson": 11,
+    "thai": "วันนี้",
+    "meaning": "今天",
+    "roman": "wān-níi"
+  },
+  {
+    "id": 235,
+    "lesson": 11,
+    "thai": "เมื่อไร",
+    "meaning": "什么时候",
+    "roman": "mûea-rāi"
+  },
+  {
+    "id": 236,
+    "lesson": 11,
+    "thai": "อย่า",
+    "meaning": "别",
+    "roman": "yàa"
+  },
+  {
+    "id": 237,
+    "lesson": 11,
+    "thai": "หนังสือ",
+    "meaning": "书",
+    "roman": "năng-sŭee"
+  },
+  {
+    "id": 238,
+    "lesson": 11,
+    "thai": "โรงหนัง",
+    "meaning": "电影院",
+    "roman": "rōong-năng"
+  },
+  {
+    "id": 239,
+    "lesson": 11,
+    "thai": "การบ้าน",
+    "meaning": "作业",
+    "roman": "kāan-bâan"
+  },
+  {
+    "id": 240,
+    "lesson": 11,
+    "thai": "บ้าน",
+    "meaning": "家庭",
+    "roman": "bâan"
+  },
+  {
+    "id": 241,
+    "lesson": 11,
+    "thai": "เซินเจิ้น",
+    "meaning": "深圳",
+    "roman": "sērn-jêrn"
+  },
+  {
+    "id": 242,
+    "lesson": 12,
+    "thai": "เป็น",
+    "meaning": "是",
+    "roman": "pēn"
+  },
+  {
+    "id": 243,
+    "lesson": 12,
+    "thai": "อย่างไร",
+    "meaning": "怎样",
+    "roman": "yàang-rāi"
+  },
+  {
+    "id": 244,
+    "lesson": 12,
+    "thai": "เรื่อย",
+    "meaning": "ๆ 就那样",
+    "roman": "rûeai rûeai"
+  },
+  {
+    "id": 245,
+    "lesson": 12,
+    "thai": "แหละ",
+    "meaning": "语气词",
+    "roman": "làe"
+  },
+  {
+    "id": 246,
+    "lesson": 12,
+    "thai": "ใคร",
+    "meaning": "谁",
+    "roman": "khrāi"
+  },
+  {
+    "id": 247,
+    "lesson": 12,
+    "thai": "เพื่อน",
+    "meaning": "朋友",
+    "roman": "phûean"
+  },
+  {
+    "id": 248,
+    "lesson": 12,
+    "thai": "จึง",
+    "meaning": "所以、因此",
+    "roman": "jūeng"
+  },
+  {
+    "id": 249,
+    "lesson": 12,
+    "thai": "ปากกา",
+    "meaning": "钢笔",
+    "roman": "pàak-kāa"
+  },
+  {
+    "id": 250,
+    "lesson": 12,
+    "thai": "เรียกว่า",
+    "meaning": "称作、叫做",
+    "roman": "rîak-wâa"
+  },
+  {
+    "id": 251,
+    "lesson": 12,
+    "thai": "ลืม",
+    "meaning": "忘记",
+    "roman": "lūeem"
+  },
+  {
+    "id": 252,
+    "lesson": 12,
+    "thai": "ทบทวน",
+    "meaning": "复习",
+    "roman": "thóp-thūan"
+  },
+  {
+    "id": 253,
+    "lesson": 12,
+    "thai": "มะเขือเทศ",
+    "meaning": "西红柿",
+    "roman": "má-khŭea-thêet"
+  },
+  {
+    "id": 254,
+    "lesson": 12,
+    "thai": "มันฝรั่ง",
+    "meaning": "土豆",
+    "roman": "mān-fà-ràng"
+  },
+  {
+    "id": 255,
+    "lesson": 12,
+    "thai": "หอสมุด",
+    "meaning": "图书馆",
+    "roman": "hŏo-sà-mùt"
+  },
+  {
+    "id": 256,
+    "lesson": 12,
+    "thai": "ยังไง",
+    "meaning": "怎样",
+    "roman": "yāng-ngāi"
+  },
+  {
+    "id": 257,
+    "lesson": 12,
+    "thai": "สบาย",
+    "meaning": "舒适",
+    "roman": "sà-bāai"
+  },
+  {
+    "id": 258,
+    "lesson": 12,
+    "thai": "งั้น",
+    "meaning": "ๆ 就那样",
+    "roman": "ngán ngán"
+  },
+  {
+    "id": 259,
+    "lesson": 12,
+    "thai": "แต่",
+    "meaning": "但",
+    "roman": "tàe"
+  },
+  {
+    "id": 260,
+    "lesson": 12,
+    "thai": "ครู",
+    "meaning": "老师",
+    "roman": "khrūu"
+  },
+  {
+    "id": 261,
+    "lesson": 12,
+    "thai": "เสีย",
+    "meaning": "浪费、花费",
+    "roman": "sĭa"
+  },
+  {
+    "id": 262,
+    "lesson": 12,
+    "thai": "พยายาม",
+    "meaning": "努力",
+    "roman": "phá-yāa-yāam"
+  },
+  {
+    "id": 263,
+    "lesson": 12,
+    "thai": "ดินสอ",
+    "meaning": "铅笔",
+    "roman": "dīn-sŏo"
+  },
+  {
+    "id": 264,
+    "lesson": 12,
+    "thai": "สมุด",
+    "meaning": "本子",
+    "roman": "sà-mùt"
+  },
+  {
+    "id": 265,
+    "lesson": 12,
+    "thai": "กระเป๋า",
+    "meaning": "拎包、袋子",
+    "roman": "krà-păo"
+  },
+  {
+    "id": 266,
+    "lesson": 12,
+    "thai": "แตงกวา",
+    "meaning": "黄瓜",
+    "roman": "tāeng-kà-wāa"
+  },
+  {
+    "id": 267,
+    "lesson": 12,
+    "thai": "ประเทศ",
+    "meaning": "国家",
+    "roman": "prà-thêet"
+  },
+  {
+    "id": 268,
+    "lesson": 12,
+    "thai": "ฝรั่ง",
+    "meaning": "番石榴、西方人",
+    "roman": "fà-ràng"
+  },
+  {
+    "id": 269,
+    "lesson": 12,
+    "thai": "มัน",
+    "meaning": "油、油腻",
+    "roman": "mān"
+  },
+  {
+    "id": 270,
+    "lesson": 12,
+    "thai": "ปิด",
+    "meaning": "关",
+    "roman": "pìt"
+  },
+  {
+    "id": 271,
+    "lesson": 12,
+    "thai": "เปิด",
+    "meaning": "开",
+    "roman": "pèrt"
+  },
+  {
+    "id": 272,
+    "lesson": 13,
+    "thai": "ครอบครัว",
+    "meaning": "家庭",
+    "roman": "khrôop-khrūa"
+  },
+  {
+    "id": 273,
+    "lesson": 13,
+    "thai": "เดือน",
+    "meaning": "月份",
+    "roman": "dūean"
+  },
+  {
+    "id": 274,
+    "lesson": 13,
+    "thai": "ที่",
+    "meaning": "在…地方",
+    "roman": "thîi"
+  },
+  {
+    "id": 275,
+    "lesson": 13,
+    "thai": "กวางตุ้ง",
+    "meaning": "广东",
+    "roman": "kwāang-tûng"
+  },
+  {
+    "id": 276,
+    "lesson": 13,
+    "thai": "กันยายน",
+    "meaning": "九月份",
+    "roman": "kān-yāa-yōn"
+  },
+  {
+    "id": 277,
+    "lesson": 13,
+    "thai": "ห้องนอน",
+    "meaning": "卧室",
+    "roman": "hôong-nōon"
+  },
+  {
+    "id": 278,
+    "lesson": 13,
+    "thai": "ตลาด",
+    "meaning": "市场",
+    "roman": "tà-làat"
+  },
+  {
+    "id": 279,
+    "lesson": 13,
+    "thai": "แห่ง",
+    "meaning": "所；量词",
+    "roman": "hàeng"
+  },
+  {
+    "id": 280,
+    "lesson": 13,
+    "thai": "เดี๋ยวนี้",
+    "meaning": "一会儿",
+    "roman": "dĭao-níi"
+  },
+  {
+    "id": 281,
+    "lesson": 13,
+    "thai": "สัปดาห์หน้า",
+    "meaning": "下周",
+    "roman": "sàp-dāa-nâa"
+  },
+  {
+    "id": 282,
+    "lesson": 13,
+    "thai": "นาน",
+    "meaning": "久",
+    "roman": "nāan"
+  },
+  {
+    "id": 283,
+    "lesson": 13,
+    "thai": "เดือนหน้า",
+    "meaning": "下个月",
+    "roman": "dūean-nâa"
+  },
+  {
+    "id": 284,
+    "lesson": 13,
+    "thai": "มหาวิทยาลัย",
+    "meaning": "大学",
+    "roman": "má-hăa-wít-thá-yāa-lāi"
+  },
+  {
+    "id": 285,
+    "lesson": 13,
+    "thai": "ตั้งแต่",
+    "meaning": "自从",
+    "roman": "tâng-tàe"
+  },
+  {
+    "id": 286,
+    "lesson": 13,
+    "thai": "เที่ยว",
+    "meaning": "旅游",
+    "roman": "thîao"
+  },
+  {
+    "id": 287,
+    "lesson": 13,
+    "thai": "ห้องครัว",
+    "meaning": "厨房",
+    "roman": "hôong-khrūa"
+  },
+  {
+    "id": 288,
+    "lesson": 13,
+    "thai": "บ้าน",
+    "meaning": "家",
+    "roman": "bâan"
+  },
+  {
+    "id": 289,
+    "lesson": 13,
+    "thai": "ห้าง",
+    "meaning": "商场",
+    "roman": "hâang"
+  },
+  {
+    "id": 290,
+    "lesson": 13,
+    "thai": "ผลไม้",
+    "meaning": "水果",
+    "roman": "phŏn-lá-máai"
+  },
+  {
+    "id": 291,
+    "lesson": 13,
+    "thai": "พรุ่งนี้",
+    "meaning": "明天",
+    "roman": "phrûng-níi"
+  },
+  {
+    "id": 292,
+    "lesson": 13,
+    "thai": "ใหม่",
+    "meaning": "新的",
+    "roman": "mài"
+  },
+  {
+    "id": 293,
+    "lesson": 13,
+    "thai": "สอบ",
+    "meaning": "考试",
+    "roman": "sòop"
+  },
+  {
+    "id": 294,
+    "lesson": 13,
+    "thai": "เทอม",
+    "meaning": "学期",
+    "roman": "thērm"
+  },
+  {
+    "id": 295,
+    "lesson": 13,
+    "thai": "เมื่อวาน",
+    "meaning": "昨天",
+    "roman": "mûea-wāan"
+  },
+  {
+    "id": 296,
+    "lesson": 14,
+    "thai": "ของ",
+    "meaning": "的",
+    "roman": "khŏong"
+  },
+  {
+    "id": 297,
+    "lesson": 14,
+    "thai": "อาจารย์",
+    "meaning": "老师",
+    "roman": "āa-jāan"
+  },
+  {
+    "id": 298,
+    "lesson": 14,
+    "thai": "กลับ",
+    "meaning": "回",
+    "roman": "klàp"
+  },
+  {
+    "id": 299,
+    "lesson": 14,
+    "thai": "เดินทาง",
+    "meaning": "旅行",
+    "roman": "dērn-thāang"
+  },
+  {
+    "id": 300,
+    "lesson": 14,
+    "thai": "หรือ",
+    "meaning": "或者",
+    "roman": "rŭee"
+  },
+  {
+    "id": 301,
+    "lesson": 14,
+    "thai": "เกือบ",
+    "meaning": "将近、几乎",
+    "roman": "kùeap"
+  },
+  {
+    "id": 302,
+    "lesson": 14,
+    "thai": "อาทิตย์",
+    "meaning": "星期",
+    "roman": "āa-thít"
+  },
+  {
+    "id": 303,
+    "lesson": 14,
+    "thai": "โดยปลอดภัย",
+    "meaning": "平安的",
+    "roman": "dōoi-plòot-phāi"
+  },
+  {
+    "id": 304,
+    "lesson": 14,
+    "thai": "ขอ",
+    "meaning": "要",
+    "roman": "khŏo"
+  },
+  {
+    "id": 305,
+    "lesson": 14,
+    "thai": "คิดว่า",
+    "meaning": "估计、想",
+    "roman": "khít-wâa"
+  },
+  {
+    "id": 306,
+    "lesson": 14,
+    "thai": "แน่นอน",
+    "meaning": "肯定、当然",
+    "roman": "nâe-nōon"
+  },
+  {
+    "id": 307,
+    "lesson": 14,
+    "thai": "ความระลึกถึง",
+    "meaning": "想念",
+    "roman": "khwāam-rá-lúek-thŭeng"
+  },
+  {
+    "id": 308,
+    "lesson": 14,
+    "thai": "ด้วย",
+    "meaning": "也",
+    "roman": "dûai"
+  },
+  {
+    "id": 309,
+    "lesson": 14,
+    "thai": "หิว",
+    "meaning": "饿",
+    "roman": "hĭo"
+  },
+  {
+    "id": 310,
+    "lesson": 14,
+    "thai": "ผัด",
+    "meaning": "炒",
+    "roman": "phàt"
+  },
+  {
+    "id": 311,
+    "lesson": 14,
+    "thai": "หมู",
+    "meaning": "猪、猪肉",
+    "roman": "mŭu"
+  },
+  {
+    "id": 312,
+    "lesson": 14,
+    "thai": "เอา",
+    "meaning": "要",
+    "roman": "āo"
+  },
+  {
+    "id": 313,
+    "lesson": 14,
+    "thai": "กุ้ง",
+    "meaning": "虾",
+    "roman": "kûng"
+  },
+  {
+    "id": 314,
+    "lesson": 14,
+    "thai": "ส่ง",
+    "meaning": "递",
+    "roman": "sòng"
+  },
+  {
+    "id": 315,
+    "lesson": 14,
+    "thai": "หน่อย",
+    "meaning": "一下",
+    "roman": "nòoi"
+  },
+  {
+    "id": 316,
+    "lesson": 14,
+    "thai": "หยิบ",
+    "meaning": "拿、拾",
+    "roman": "yìp"
+  },
+  {
+    "id": 317,
+    "lesson": 14,
+    "thai": "เงิน",
+    "meaning": "钱",
+    "roman": "ngērn"
+  },
+  {
+    "id": 318,
+    "lesson": 14,
+    "thai": "จดหมาย",
+    "meaning": "信件",
+    "roman": "jòt-măai"
+  },
+  {
+    "id": 319,
+    "lesson": 14,
+    "thai": "เป็นห่วง",
+    "meaning": "担心",
+    "roman": "pēn-hùang"
+  },
+  {
+    "id": 320,
+    "lesson": 14,
+    "thai": "ขอให้",
+    "meaning": "希望、祝愿",
+    "roman": "khŏo-hâi"
+  },
+  {
+    "id": 321,
+    "lesson": 14,
+    "thai": "อีก",
+    "meaning": "再",
+    "roman": "ìik"
+  },
+  {
+    "id": 322,
+    "lesson": 14,
+    "thai": "ฝาก",
+    "meaning": "托付",
+    "roman": "fàak"
+  },
+  {
+    "id": 323,
+    "lesson": 14,
+    "thai": "ถึง",
+    "meaning": "到",
+    "roman": "thŭeng"
+  },
+  {
+    "id": 324,
+    "lesson": 14,
+    "thai": "รู้สึก",
+    "meaning": "感觉、觉得",
+    "roman": "rúu-sùek"
+  },
+  {
+    "id": 325,
+    "lesson": 14,
+    "thai": "หิวน้ำ",
+    "meaning": "口渴",
+    "roman": "hĭo-náam"
+  },
+  {
+    "id": 326,
+    "lesson": 14,
+    "thai": "กะเพรา",
+    "meaning": "金不换",
+    "roman": "kà-phrāo"
+  },
+  {
+    "id": 327,
+    "lesson": 14,
+    "thai": "ที่",
+    "meaning": "份",
+    "roman": "thîi"
+  },
+  {
+    "id": 328,
+    "lesson": 14,
+    "thai": "ราดหน้าเส้นใหญ่",
+    "meaning": "湿炒河粉",
+    "roman": "râat-nâa-sêen-yài"
+  },
+  {
+    "id": 329,
+    "lesson": 14,
+    "thai": "ช่วย",
+    "meaning": "帮助、帮忙",
+    "roman": "chûai"
+  },
+  {
+    "id": 330,
+    "lesson": 14,
+    "thai": "น้ำปลา",
+    "meaning": "鱼露",
+    "roman": "náam-plāa"
+  },
+  {
+    "id": 331,
+    "lesson": 14,
+    "thai": "ถือ",
+    "meaning": "提、拎",
+    "roman": "thŭee"
+  },
+  {
+    "id": 332,
+    "lesson": 14,
+    "thai": "จด",
+    "meaning": "记录",
+    "roman": "jòt"
+  },
+  {
+    "id": 333,
+    "lesson": 14,
+    "thai": "บาท",
+    "meaning": "泰铢",
+    "roman": "bàat"
+  },
+  {
+    "id": 334,
+    "lesson": 14,
+    "thai": "เขียน",
+    "meaning": "写",
+    "roman": "khĭan"
+  },
+  {
+    "id": 335,
+    "lesson": 14,
+    "thai": "ข้าวผัด",
+    "meaning": "炒饭",
+    "roman": "khâao-phàt"
+  }
+];
+
+</script>
+    <script>
+(() => {
+  const items = Array.isArray(window.THAI_VOCAB) ? window.THAI_VOCAB : [];
+  const TOTAL_QUESTIONS = 50;
+
+  const el = {
+    startView: document.getElementById("start-view"),
+    sessionView: document.getElementById("session-view"),
+    summaryView: document.getElementById("summary-view"),
+    questionCard: document.querySelector(".question-card"),
+    lessonPicker: document.getElementById("lesson-picker"),
+    lessonSummary: document.getElementById("lesson-summary"),
+    lessonChecks: [...document.querySelectorAll('input[name="lesson"]')],
+    lessonAll: document.getElementById("lesson-all"),
+    lessonClear: document.getElementById("lesson-clear"),
+    poolCount: document.getElementById("pool-count"),
+    romanToggle: document.getElementById("roman-toggle"),
+    startButton: document.getElementById("start-button"),
+    sessionScope: document.getElementById("session-scope"),
+    questionCount: document.getElementById("question-count"),
+    progressFill: document.getElementById("progress-fill"),
+    finishButton: document.getElementById("finish-button"),
+    questionKicker: document.getElementById("question-kicker"),
+    lessonLabel: document.getElementById("lesson-label"),
+    questionTitle: document.getElementById("question-title"),
+    answerArea: document.getElementById("answer-area"),
+    feedback: document.getElementById("feedback"),
+    nextButton: document.getElementById("next-button"),
+    summaryTitle: document.getElementById("summary-title"),
+    summaryCorrect: document.getElementById("summary-correct"),
+    summaryAccuracy: document.getElementById("summary-accuracy"),
+    reviewSection: document.getElementById("review-section"),
+    reviewCount: document.getElementById("review-count"),
+    reviewList: document.getElementById("review-list"),
+    reviewButton: document.getElementById("review-button"),
+    restartButton: document.getElementById("restart-button"),
+    homeButton: document.getElementById("home-button"),
+  };
+
+  const state = {
+    lessons: new Set(items.map((item) => item.lesson)),
+    order: "mixed",
+    showRoman: true,
+    questions: [],
+    index: 0,
+    answered: false,
+    correctCount: 0,
+    results: [],
+    mistakes: [],
+    reviewMode: false,
+  };
+
+  function shuffle(values) {
+    const copy = [...values];
+    for (let i = copy.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function normalize(text) {
+    return String(text)
+      .normalize("NFKC")
+      .toLocaleLowerCase("zh-Hant")
+      .replace(/[\s\p{P}\p{S}]/gu, "");
+  }
+
+  function meaningAlternatives(meaning) {
+    const variants = new Set();
+    const add = (value) => {
+      const cleaned = value
+        .replace(/[（(][^）)]*[）)]/g, "")
+        .replace(/[…\.]+/g, "")
+        .trim();
+      const normalized = normalize(cleaned);
+      if (normalized) variants.add(normalized);
+    };
+
+    add(meaning);
+    meaning
+      .split(/[、；;，,/]/)
+      .map((part) => part.trim())
+      .filter(Boolean)
+      .forEach(add);
+    meaning.split("…").forEach(add);
+    return [...variants];
+  }
+
+  function normalizedMeaning(item) {
+    return normalize(item.meaning);
+  }
+
+  function poolItems() {
+    return items.filter((item) => state.lessons.has(item.lesson));
+  }
+
+  function lessonName(n) {
+    const numerals = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
+    return n <= 10 ? `第${numerals[n]}課` : `第${n}課`;
+  }
+
+  function orderedBaseItems(pool, count) {
+    if (state.order === "mixed" || state.lessons.size === 1) {
+      let bag = [];
+      const output = [];
+      while (output.length < count) {
+        if (!bag.length) bag = shuffle(pool);
+        output.push(bag.pop());
+      }
+      return output;
+    }
+
+    const byLesson = new Map();
+    pool.forEach((item) => {
+      if (!byLesson.has(item.lesson)) byLesson.set(item.lesson, []);
+      byLesson.get(item.lesson).push(item);
+    });
+    const lessonBags = new Map(
+      [...byLesson.entries()].map(([lesson, values]) => [lesson, shuffle(values)])
+    );
+    const lessons = [...byLesson.keys()].sort((a, b) => a - b);
+    const output = [];
+
+    while (output.length < count) {
+      for (const lesson of lessons) {
+        const bag = lessonBags.get(lesson);
+        if (!bag.length) bag.push(...shuffle(byLesson.get(lesson)));
+        const item = bag.pop();
+        if (output.length < count) output.push(item);
+      }
+    }
+    return output;
+  }
+
+  function uniqueDistractors(item, key, count, requireDifferentMeaning = false) {
+    const seen = new Set([key(item).toLowerCase()]);
+    const sameLesson = [];
+    const elsewhere = [];
+
+    for (const candidate of items) {
+      const value = key(candidate).toLowerCase();
+      if (value === [...seen][0] || seen.has(value)) continue;
+      if (
+        requireDifferentMeaning &&
+        normalizedMeaning(candidate) === normalizedMeaning(item)
+      ) {
+        continue;
+      }
+      if (candidate.lesson === item.lesson) sameLesson.push(candidate);
+      else elsewhere.push(candidate);
+    }
+
+    const picked = [];
+    for (const candidate of [...shuffle(sameLesson), ...shuffle(elsewhere)]) {
+      const value = key(candidate).toLowerCase();
+      if (seen.has(value)) continue;
+      seen.add(value);
+      picked.push(candidate);
+      if (picked.length === count) break;
+    }
+    return picked;
+  }
+
+  function makeChoiceQuestion(item, type) {
+    const key = type === "thai-choice"
+      ? (candidate) => candidate.meaning
+      : (candidate) => candidate.thai;
+    const options = shuffle([
+      item,
+      ...uniqueDistractors(item, key, 3, type === "zh-choice"),
+    ]);
+    return { item, type, options };
+  }
+
+  function buildQuestions(pool, count) {
+    const base = orderedBaseItems(pool, count);
+    const types = [
+      "thai-choice",
+      "zh-choice",
+      "thai-choice",
+      "flash",
+      "thai-choice",
+      "type",
+      "zh-choice",
+    ];
+    return base.map((item, index) => {
+      const type = types[index % types.length];
+      if (type === "thai-choice" || type === "zh-choice") {
+        return makeChoiceQuestion(item, type);
+      }
+      return { item, type };
+    });
+  }
+
+  function setView(view) {
+    [el.startView, el.sessionView, el.summaryView].forEach((node) => {
+      node.hidden = node !== view;
+    });
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function updatePoolCount() {
+    const count = poolItems().length;
+    el.poolCount.textContent = `${count} 個詞條`;
+    el.startButton.disabled = count === 0;
+
+    const lessons = [...state.lessons].sort((a, b) => a - b);
+    if (lessons.length === 14) el.lessonSummary.textContent = "全部 14 課";
+    else if (lessons.length === 0) el.lessonSummary.textContent = "未選課程";
+    else if (lessons.length === 1) el.lessonSummary.textContent = lessonName(lessons[0]);
+    else el.lessonSummary.textContent = `已選 ${lessons.length} 課`;
+  }
+
+  function beginSession(list, title) {
+    state.questions = list;
+    state.index = 0;
+    state.answered = false;
+    state.correctCount = 0;
+    state.results = [];
+    state.mistakes = [];
+    state.reviewMode = title === "錯題複習";
+    el.sessionScope.textContent = title;
+    setView(el.sessionView);
+    renderQuestion();
+  }
+
+  function startNormalSession() {
+    state.order = document.querySelector('input[name="order"]:checked').value;
+    state.showRoman = el.romanToggle.checked;
+    const pool = poolItems();
+    if (!pool.length) return;
+    const selectedLessons = [...state.lessons].sort((a, b) => a - b);
+    const title = state.order === "mixed"
+      ? state.lessons.size === 14
+        ? "全部課程 · 混合訓練"
+        : state.lessons.size === 1
+          ? `${lessonName(selectedLessons[0])} · 混合訓練`
+          : `已選 ${state.lessons.size} 課 · 混合訓練`
+      : state.lessons.size === 14
+        ? "全部課程 · 按課次"
+        : `已選 ${state.lessons.size} 課 · 按課次`;
+    beginSession(buildQuestions(pool, TOTAL_QUESTIONS), title);
+  }
+
+  function addResult(item, correct, mode) {
+    if (state.answered) return;
+    state.answered = true;
+    state.results.push({ item, correct, mode });
+    if (correct) {
+      state.correctCount += 1;
+    } else if (!state.mistakes.some((entry) => entry.id === item.id)) {
+      state.mistakes.push(item);
+    }
+  }
+
+  function answerDetails(item) {
+    const roman =
+      state.showRoman && item.roman
+        ? `<span class="roman">${item.roman}</span>`
+        : "";
+    return `<strong>${item.thai}</strong><span>${item.meaning}</span>${roman}`;
+  }
+
+  function showFeedback(correct, item) {
+    el.feedback.hidden = false;
+    el.feedback.className = `feedback ${correct ? "is-correct" : "is-wrong"}`;
+    el.feedback.innerHTML = correct
+      ? `<strong>答對了</strong>${answerDetails(item)}`
+      : `<strong>再看一次</strong>${answerDetails(item)}`;
+    el.nextButton.hidden = false;
+    el.nextButton.textContent =
+      state.index + 1 >= state.questions.length ? "查看結果" : "下一題";
+  }
+
+  function renderChoice(question) {
+    const isThaiPrompt = question.type === "thai-choice";
+    el.questionKicker.textContent = isThaiPrompt ? "泰文 → 中文" : "中文 → 泰文";
+    el.questionTitle.textContent = isThaiPrompt
+      ? question.item.thai
+      : question.item.meaning;
+    el.questionTitle.classList.toggle("is-chinese", !isThaiPrompt);
+
+    const grid = document.createElement("div");
+    grid.className = "choice-grid";
+    question.options.forEach((option, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "choice-button";
+      button.dataset.optionId = String(option.id);
+      const label = isThaiPrompt ? option.meaning : option.thai;
+      button.innerHTML = `<span class="choice-key">${index + 1}</span><span class="${
+        isThaiPrompt ? "" : "thai-option"
+      }">${label}</span>`;
+      button.addEventListener("click", () => selectChoice(button, option, question));
+      grid.appendChild(button);
+    });
+    el.answerArea.replaceChildren(grid);
+  }
+
+  function selectChoice(button, option, question) {
+    if (state.answered) return;
+    const correct =
+      normalizedMeaning(option) === normalizedMeaning(question.item);
+    document.querySelectorAll(".choice-button").forEach((node) => {
+      node.disabled = true;
+      if (
+        Number(node.dataset.optionId) === question.item.id ||
+        normalizedMeaning(
+          question.options.find((candidate) => candidate.id === Number(node.dataset.optionId))
+        ) === normalizedMeaning(question.item)
+      ) {
+        node.classList.add("is-correct");
+      }
+    });
+    if (!correct) button.classList.add("is-wrong");
+    addResult(question.item, correct, question.type);
+    showFeedback(correct, question.item);
+  }
+
+  function renderType(question) {
+    el.questionKicker.textContent = "主動回想";
+    el.questionTitle.textContent = question.item.thai;
+    el.questionTitle.classList.remove("is-chinese");
+
+    const wrapper = document.createElement("div");
+    wrapper.innerHTML = `
+      <form class="typing-row" novalidate>
+        <label class="sr-only" for="typed-answer">中文意思</label>
+        <input id="typed-answer" name="typed-answer" autocomplete="off" placeholder="例如：桌子" />
+        <button class="button button-primary" type="submit">檢查</button>
+      </form>
+      <div class="secondary-action-row">
+        <button id="show-answer" class="text-button" type="button">顯示答案</button>
       </div>
-      <p class="sub">随机组合辅音与元音，自己挑声调，跟着念出声。</p>
-    </header>
+    `;
+    el.answerArea.replaceChildren(wrapper);
+    const form = wrapper.querySelector("form");
+    const input = wrapper.querySelector("input");
+    wrapper.querySelector("#show-answer").addEventListener("click", () => {
+      if (state.answered) return;
+      addResult(question.item, false, question.type);
+      showFeedback(false, question.item);
+    });
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (state.answered) return;
+      const typed = normalize(input.value);
+      const correct = meaningAlternatives(question.item.meaning).includes(typed);
+      input.disabled = true;
+      form.querySelector("button").disabled = true;
+      addResult(question.item, correct, question.type);
+      showFeedback(correct, question.item);
+    });
+    window.setTimeout(() => input.focus(), 0);
+  }
 
-    <div class="layout">
-      <div class="col-main">
-        <section class="card" id="card">
-          <p class="syllable" id="syllable" aria-live="polite">—</p>
-          <p class="roman" id="roman">点「随机组合」开始</p>
-          <!-- 这一行不隐藏、永远占位：内容在「真词 + 释义」和「空」之间变化时，
-               卡片高度不能跟着变，否则每换一个音节下面的按钮都会跳 -->
-          <p class="dict-hit" id="dictHit"></p>
-          <p class="parts" id="parts"></p>
-        </section>
+  function renderFlash(question) {
+    el.questionKicker.textContent = "翻卡自評";
+    el.questionTitle.textContent = question.item.thai;
+    el.questionTitle.classList.remove("is-chinese");
 
-        <section class="block">
-          <div class="label-row">
-            <span class="label">声调</span>
-          </div>
-          <div class="tones" id="tones" role="group" aria-label="选择声调"></div>
-          <p class="hint tone-hint" id="toneHint"></p>
-        </section>
-
-        <section class="actions">
-          <div class="split">
-            <button type="button" class="btn primary split-main" id="randomBtn">随机组合<kbd>空格</kbd></button>
-            <button type="button" class="btn primary split-toggle" id="modeBtn" aria-pressed="false"
-                    title="切换：随机组合 / 自己挑选搭配" aria-label="切换随机模式与固定模式">⇄</button>
-          </div>
-          <button type="button" class="btn" id="speakBtn">播放发音<kbd>⏎</kbd></button>
-        </section>
-
-        <!-- 组合范围同时管着两件事：随机组合怎么拼、固定模式要不要用 อ 补位。
-             放在模式按钮正下方，因为它跟「随机 / 固定」是同一类选择，两种模式下都要看得到 -->
-        <div class="range-row">
-          <div class="seg" id="rangeSeg" role="group" aria-label="组合范围"></div>
-          <p class="hint range-hint" id="rangeHint"></p>
-        </div>
+    const wrapper = document.createElement("div");
+    wrapper.innerHTML = `
+      <div class="flash-card">
+        <button id="reveal-answer" class="button button-primary" type="button">
+          顯示答案
+        </button>
       </div>
-
-      <div class="col-side">
-        <details class="panel" open>
-          <summary>词表</summary>
-          <div class="panel-body">
-            <div class="label-row">
-              <span class="label">辅音</span>
-              <span class="row-end">
-                <span class="hint" id="consHint">44 个</span>
-                <button type="button" class="mini" id="consAll">全选</button>
-                <button type="button" class="mini" id="consNone">全不选</button>
-              </span>
-            </div>
-            <div id="consonants"></div>
-            <div class="label-row">
-              <span class="label">元音</span>
-              <span class="row-end">
-                <span class="hint" id="vowelHint"></span>
-                <button type="button" class="mini" id="vowelAll">全选</button>
-                <button type="button" class="mini" id="vowelNone">全不选</button>
-              </span>
-            </div>
-            <!-- 容器本身不能带 chips：分组标题和每组字块要各占一行 -->
-            <div class="vowel-list" id="vowels"></div>
+    `;
+    el.answerArea.replaceChildren(wrapper);
+    wrapper.querySelector("#reveal-answer").addEventListener("click", () => {
+      wrapper.innerHTML = `
+        <div class="flash-card">
+          <div>
+            <strong>${question.item.meaning}</strong>
+            ${state.showRoman ? `<p>${question.item.roman}</p>` : ""}
           </div>
-        </details>
-
-        <details class="panel" id="dictPanel">
-          <summary>辞典</summary>
-          <div class="panel-body">
-            <div class="label-row">
-              <span class="label">常用词</span>
-              <span class="row-end">
-                <span class="hint" id="dictHint">—</span>
-                <button type="button" class="mini" id="dictMore">换一批</button>
-              </span>
-            </div>
-            <div class="dict-list" id="dictList"></div>
-            <p class="hint dict-note" id="dictNote"></p>
-            <p class="hint dict-source" id="dictSource"></p>
-          </div>
-        </details>
-
-        <details class="panel" id="optionsPanel">
-          <summary>选项<span class="panel-sum" id="optionsSummary"></span></summary>
-          <div class="panel-body">
-            <div class="label-row">
-              <span class="label">字体</span>
-            </div>
-            <div class="seg" id="fontSeg" role="group" aria-label="泰文字体"></div>
-
-            <div class="label-row">
-              <span class="label">外观</span>
-            </div>
-            <div class="seg" id="themeSeg" role="group" aria-label="外观"></div>
-
-            <label class="switch" id="rowClusters">
-              <input type="checkbox" id="optClusters">
-              <span>允许辅音簇（กร กล คร …）</span>
-            </label>
-            <label class="switch" id="rowFinal">
-              <input type="checkbox" id="optFinal" checked>
-              <span>允许尾辅音（约一半概率）</span>
-            </label>
-            <label class="switch" id="rowVowelOnset">
-              <input type="checkbox" id="optVowelOnset">
-              <span>允许元音充当声母（ฤ ฤๅ ฦ ฦๅ）</span>
-            </label>
-            <label class="switch" id="rowImplicit">
-              <input type="checkbox" id="optImplicit">
-              <span>允许无元音符号的闭音节（กบ = kop）</span>
-            </label>
-            <label class="switch" id="rowAutoSpeak">
-              <input type="checkbox" id="optAutoSpeak">
-              <span>随机后自动朗读</span>
-            </label>
-
-            <p class="hint options-hint" id="optionsHint"></p>
-          </div>
-        </details>
-      </div>
-
-      <footer class="foot">
-        <div class="foot-row">
-          <span id="voiceInfo">语音：检测中…</span>
-          <span class="note">组合多为无意义音节，只练拼读</span>
         </div>
-        <div class="foot-row">
-          <span><button type="button" class="link" id="tourBtn">新手引导</button> ·
-            <button type="button" class="link" id="whatsNewBtn">更新内容</button> ·
-            反馈 bug、提供建议，发送至 <a href="mailto:1019853751@qq.com">1019853751@qq.com</a></span>
-          <span>真词、固定模式的完整音节都有内置发音；拼不完整的组合按钮会变灰</span>
+        <div class="flash-actions">
+          <button class="button" type="button" data-result="no">還不熟</button>
+          <button class="button button-primary" type="button" data-result="yes">記住了</button>
         </div>
-      </footer>
-    </div>
-  </main>
+      `;
+      wrapper.querySelectorAll("[data-result]").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (state.answered) return;
+          const correct = button.dataset.result === "yes";
+          wrapper.querySelectorAll("button").forEach((node) => {
+            node.disabled = true;
+          });
+          addResult(question.item, correct, question.type);
+          el.nextButton.hidden = false;
+          el.nextButton.textContent =
+            state.index + 1 >= state.questions.length ? "查看結果" : "下一題";
+        });
+      });
+    });
+  }
 
-  <script src="rules.js?v=64"></script>
-  <script src="dict.js?v=64"></script>
-  <script src="audio.js?v=64"></script>
-  <script src="data/common.js?v=64"></script>
-  <script src="data/syllable-index.js?v=64"></script>
-  <script src="data/drop-words.js?v=64"></script>
-  <script src="pagefx.js?v=64"></script>
-  <script src="tour.js?v=64"></script>
-  <script src="seg.js?v=64"></script>
-  <script src="app.js?v=64"></script>
-</body>
+  function renderQuestion() {
+    const question = state.questions[state.index];
+    if (!question) {
+      finishSession();
+      return;
+    }
+
+    state.answered = false;
+    el.feedback.hidden = true;
+    el.feedback.innerHTML = "";
+    el.nextButton.hidden = true;
+    el.answerArea.replaceChildren();
+    el.lessonLabel.textContent = lessonName(question.item.lesson);
+    el.questionCount.textContent = `第 ${state.index + 1} / ${state.questions.length} 題`;
+    el.progressFill.style.width = `${(state.index / state.questions.length) * 100}%`;
+
+    if (question.type === "thai-choice" || question.type === "zh-choice") {
+      renderChoice(question);
+    } else if (question.type === "type") {
+      renderType(question);
+    } else {
+      renderFlash(question);
+    }
+  }
+
+  function nextQuestion() {
+    if (!state.answered) return;
+    state.index += 1;
+    if (state.index >= state.questions.length) finishSession();
+    else renderQuestion();
+  }
+
+  function finishSession() {
+    if (el.summaryView.hidden === false) return;
+    const answered = state.results.length;
+    const accuracy = answered
+      ? Math.round((state.correctCount / answered) * 100)
+      : 0;
+    el.summaryCorrect.textContent = String(state.correctCount);
+    el.summaryAccuracy.textContent = `${accuracy}%`;
+    el.summaryTitle.textContent = "本輪完成";
+
+    el.reviewList.replaceChildren();
+    state.mistakes.forEach((item) => {
+      const row = document.createElement("div");
+      row.className = "review-item";
+      row.innerHTML = `<strong>${item.thai}</strong><span>${item.meaning}</span><span>${item.roman}</span>`;
+      el.reviewList.appendChild(row);
+    });
+    el.reviewSection.hidden = state.mistakes.length === 0;
+    el.reviewButton.hidden = state.mistakes.length === 0;
+    el.reviewCount.textContent = `${state.mistakes.length} 個詞`;
+    setView(el.summaryView);
+  }
+
+  function reviewMistakes() {
+    const mistakeQuestions = buildQuestions(
+      state.mistakes,
+      Math.min(TOTAL_QUESTIONS, Math.max(10, state.mistakes.length * 2))
+    );
+    beginSession(mistakeQuestions, "錯題複習");
+  }
+
+  function resetToStart() {
+    setView(el.startView);
+    updatePoolCount();
+  }
+
+  el.lessonChecks.forEach((checkbox) => {
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) state.lessons.add(Number(checkbox.value));
+      else state.lessons.delete(Number(checkbox.value));
+      updatePoolCount();
+    });
+  });
+  el.lessonAll.addEventListener("click", () => {
+    el.lessonChecks.forEach((checkbox) => {
+      checkbox.checked = true;
+      state.lessons.add(Number(checkbox.value));
+    });
+    updatePoolCount();
+  });
+  el.lessonClear.addEventListener("click", () => {
+    el.lessonChecks.forEach((checkbox) => {
+      checkbox.checked = false;
+      state.lessons.delete(Number(checkbox.value));
+    });
+    updatePoolCount();
+  });
+  el.startButton.addEventListener("click", startNormalSession);
+  el.nextButton.addEventListener("click", nextQuestion);
+  el.finishButton.addEventListener("click", finishSession);
+  el.restartButton.addEventListener("click", startNormalSession);
+  el.homeButton.addEventListener("click", resetToStart);
+  el.reviewButton.addEventListener("click", reviewMistakes);
+
+  document.addEventListener("keydown", (event) => {
+    if (el.sessionView.hidden) return;
+    if (event.key >= "1" && event.key <= "4" && !state.answered) {
+      const button = document.querySelectorAll(".choice-button")[Number(event.key) - 1];
+      if (button) button.click();
+    }
+    if (event.key === "Enter" && state.answered && !el.nextButton.hidden) {
+      event.preventDefault();
+      nextQuestion();
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (el.lessonPicker.open && !el.lessonPicker.contains(event.target)) {
+      el.lessonPicker.open = false;
+    }
+  });
+
+  updatePoolCount();
+})();
+
+</script>
+  </body>
 </html>
