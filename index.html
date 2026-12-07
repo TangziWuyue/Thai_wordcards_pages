@@ -760,6 +760,13 @@ p {
   justify-content: flex-end;
 }
 
+.question-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
 .question-footer > span {
   color: var(--muted);
   font-size: 0.75rem;
@@ -948,6 +955,11 @@ p {
     flex-direction: column;
   }
 
+  .question-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
   .question-footer > span {
     display: none;
   }
@@ -1117,10 +1129,19 @@ p {
             <div id="answer-area" class="answer-area"></div>
             <div id="feedback" class="feedback" aria-live="polite" hidden></div>
             <div class="question-footer">
-              <button id="next-button" class="button button-primary" type="button" hidden>
-                下一題
-                <span aria-hidden="true">→</span>
-              </button>
+              <div class="question-actions">
+                <button
+                  id="slip-button"
+                  class="text-button"
+                  type="button"
+                  aria-label="手誤，本次不計分，稍後重考"
+                  hidden
+                >手誤</button>
+                <button id="next-button" class="button button-primary" type="button" hidden>
+                  下一題
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
             </div>
           </article>
         </section>
@@ -3537,6 +3558,7 @@ window.THAI_VOCAB = [
     questionTitle: document.getElementById("question-title"),
     answerArea: document.getElementById("answer-area"),
     feedback: document.getElementById("feedback"),
+    slipButton: document.getElementById("slip-button"),
     nextButton: document.getElementById("next-button"),
     summaryTitle: document.getElementById("summary-title"),
     summaryCorrect: document.getElementById("summary-correct"),
@@ -3781,6 +3803,7 @@ window.THAI_VOCAB = [
       ? `<strong>答對了</strong>${answerDetails(item)}`
       : `<strong>再看一次</strong>${answerDetails(item)}`;
     el.nextButton.hidden = false;
+    el.slipButton.hidden = correct;
     el.nextButton.textContent =
       state.index + 1 >= state.questions.length ? "查看結果" : "下一題";
   }
@@ -3920,6 +3943,7 @@ window.THAI_VOCAB = [
     state.answered = false;
     el.feedback.hidden = true;
     el.feedback.innerHTML = "";
+    el.slipButton.hidden = true;
     el.nextButton.hidden = true;
     el.answerArea.replaceChildren();
     el.lessonLabel.textContent = lessonName(question.item.lesson);
@@ -3940,6 +3964,27 @@ window.THAI_VOCAB = [
     state.index += 1;
     if (state.index >= state.questions.length) finishSession();
     else renderQuestion();
+  }
+
+  function retryAsSlip() {
+    if (!state.answered || el.slipButton.hidden) return;
+
+    const current = state.questions[state.index];
+    state.results.pop();
+    state.correctCount = state.results.filter((result) => result.correct).length;
+    const wrongItems = new Map();
+    state.results
+      .filter((result) => !result.correct)
+      .forEach((result) => wrongItems.set(result.item.id, result.item));
+    state.mistakes = [...wrongItems.values()];
+
+    const remaining = shuffle(state.questions.slice(state.index + 1));
+    const insertAt = remaining.length
+      ? 1 + Math.floor(Math.random() * remaining.length)
+      : 0;
+    remaining.splice(insertAt, 0, current);
+    state.questions = state.questions.slice(0, state.index).concat(remaining);
+    renderQuestion();
   }
 
   function finishSession() {
@@ -4000,6 +4045,7 @@ window.THAI_VOCAB = [
     updatePoolCount();
   });
   el.startButton.addEventListener("click", startNormalSession);
+  el.slipButton.addEventListener("click", retryAsSlip);
   el.nextButton.addEventListener("click", nextQuestion);
   el.finishButton.addEventListener("click", finishSession);
   el.restartButton.addEventListener("click", startNormalSession);
