@@ -3978,7 +3978,7 @@ window.THAI_VOCAB = [
       .forEach((result) => wrongItems.set(result.item.id, result.item));
     state.mistakes = [...wrongItems.values()];
 
-    const remaining = shuffle(state.questions.slice(state.index + 1));
+    const remaining = state.questions.slice(state.index + 1);
     const insertAt = remaining.length
       ? 1 + Math.floor(Math.random() * remaining.length)
       : 0;
