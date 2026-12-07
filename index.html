@@ -1097,7 +1097,7 @@ p {
             <div class="session-progress">
               <div class="session-labels">
                 <span id="session-scope">全部 14 課</span>
-                <span id="question-count">第 1 / 50 題</span>
+            <span id="question-count">第 1 題</span>
               </div>
               <div class="progress-track" aria-hidden="true">
                 <span id="progress-fill"></span>
@@ -3514,7 +3514,6 @@ window.THAI_VOCAB = [
     <script>
 (() => {
   const items = Array.isArray(window.THAI_VOCAB) ? window.THAI_VOCAB : [];
-  const TOTAL_QUESTIONS = 50;
 
   const el = {
     startView: document.getElementById("start-view"),
@@ -3753,7 +3752,7 @@ window.THAI_VOCAB = [
       : state.lessons.size === 14
         ? "全部課程 · 按課次"
         : `已選 ${state.lessons.size} 課 · 按課次`;
-    beginSession(buildQuestions(pool, TOTAL_QUESTIONS), title);
+    beginSession(buildQuestions(pool, pool.length * 2), title);
   }
 
   function addResult(item, correct, mode) {
@@ -3969,7 +3968,7 @@ window.THAI_VOCAB = [
   function reviewMistakes() {
     const mistakeQuestions = buildQuestions(
       state.mistakes,
-      Math.min(TOTAL_QUESTIONS, Math.max(10, state.mistakes.length * 2))
+      state.mistakes.length * 2
     );
     beginSession(mistakeQuestions, "錯題複習");
   }
