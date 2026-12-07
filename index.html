@@ -3977,13 +3977,9 @@ window.THAI_VOCAB = [
       .filter((result) => !result.correct)
       .forEach((result) => wrongItems.set(result.item.id, result.item));
     state.mistakes = [...wrongItems.values()];
-
-    const remaining = state.questions.slice(state.index + 1);
-    const insertAt = remaining.length
-      ? 1 + Math.floor(Math.random() * remaining.length)
-      : 0;
-    remaining.splice(insertAt, 0, current);
-    state.questions = state.questions.slice(0, state.index).concat(remaining);
+    if (current.type === "thai-choice" || current.type === "zh-choice") {
+      current.options = shuffle(current.options);
+    }
     renderQuestion();
   }
 
