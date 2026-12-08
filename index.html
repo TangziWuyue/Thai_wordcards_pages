@@ -582,6 +582,46 @@ p {
   gap: 2px;
 }
 
+.previous-dialog {
+  width: min(520px, calc(100% - 32px));
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.previous-dialog::backdrop {
+  background: color-mix(in srgb, var(--text) 28%, transparent);
+}
+
+.previous-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.previous-word {
+  margin: 32px 0 8px;
+  font-family: var(--thai);
+  font-size: clamp(42px, 10vw, 68px);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.previous-meaning {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.previous-roman {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .question-card {
   width: min(780px, 100%);
   min-height: 540px;
@@ -1109,13 +1149,14 @@ p {
             <div class="session-progress">
               <div class="session-labels">
                 <span id="session-scope">全部 14 課</span>
-            <span id="question-count">第 1 題</span>
+                <span id="question-count">第 1 題</span>
               </div>
               <div class="progress-track" aria-hidden="true">
                 <span id="progress-fill"></span>
               </div>
             </div>
             <div class="session-actions">
+              <button id="previous-button" class="text-button" type="button" hidden>上一題</button>
               <button id="finish-button" class="text-button" type="button">結束</button>
             </div>
           </div>
@@ -1144,6 +1185,18 @@ p {
               </div>
             </div>
           </article>
+
+          <dialog id="previous-dialog" class="previous-dialog" aria-labelledby="previous-word">
+            <div class="previous-head">
+              <span id="previous-meta" class="mode-pill"></span>
+              <form method="dialog">
+                <button class="text-button" type="submit">關閉</button>
+              </form>
+            </div>
+            <h2 id="previous-word" class="previous-word"></h2>
+            <p id="previous-meaning" class="previous-meaning"></p>
+            <p id="previous-roman" class="previous-roman"></p>
+          </dialog>
         </section>
 
         <section id="summary-view" class="view" hidden>
@@ -2252,7 +2305,7 @@ window.THAI_VOCAB = [
     "id": 153,
     "lesson": 9,
     "thai": "ครับ",
-    "meaning": "语尾助词(女性)",
+    "meaning": "语尾助词(男性)",
     "roman": "khráp"
   },
   {
@@ -3552,6 +3605,12 @@ window.THAI_VOCAB = [
     sessionScope: document.getElementById("session-scope"),
     questionCount: document.getElementById("question-count"),
     progressFill: document.getElementById("progress-fill"),
+    previousButton: document.getElementById("previous-button"),
+    previousDialog: document.getElementById("previous-dialog"),
+    previousMeta: document.getElementById("previous-meta"),
+    previousWord: document.getElementById("previous-word"),
+    previousMeaning: document.getElementById("previous-meaning"),
+    previousRoman: document.getElementById("previous-roman"),
     finishButton: document.getElementById("finish-button"),
     questionKicker: document.getElementById("question-kicker"),
     lessonLabel: document.getElementById("lesson-label"),
@@ -3946,6 +4005,7 @@ window.THAI_VOCAB = [
     el.slipButton.hidden = true;
     el.nextButton.hidden = true;
     el.answerArea.replaceChildren();
+    el.previousButton.hidden = state.results.length === 0;
     el.lessonLabel.textContent = lessonName(question.item.lesson);
     el.questionCount.textContent = `第 ${state.index + 1} / ${state.questions.length} 題`;
     el.progressFill.style.width = `${(state.index / state.questions.length) * 100}%`;
@@ -3964,6 +4024,16 @@ window.THAI_VOCAB = [
     state.index += 1;
     if (state.index >= state.questions.length) finishSession();
     else renderQuestion();
+  }
+
+  function showPreviousQuestion() {
+    const previous = state.results.at(-1);
+    if (!previous) return;
+    el.previousMeta.textContent = lessonName(previous.item.lesson);
+    el.previousWord.textContent = previous.item.thai;
+    el.previousMeaning.textContent = previous.item.meaning;
+    el.previousRoman.textContent = previous.item.roman;
+    el.previousDialog.showModal();
   }
 
   function retryAsSlip() {
@@ -4040,6 +4110,7 @@ window.THAI_VOCAB = [
     });
     updatePoolCount();
   });
+  el.previousButton.addEventListener("click", showPreviousQuestion);
   el.startButton.addEventListener("click", startNormalSession);
   el.slipButton.addEventListener("click", retryAsSlip);
   el.nextButton.addEventListener("click", nextQuestion);
