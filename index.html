@@ -253,7 +253,7 @@ p {
 
 .setup-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(110px, 0.55fr);
   gap: 20px;
 }
 
@@ -283,6 +283,32 @@ p {
   border-radius: 12px;
   color: var(--text);
   background: var(--surface-soft);
+}
+
+.number-control {
+  position: relative;
+  display: block;
+}
+
+.number-control input {
+  width: 100%;
+  min-height: 51px;
+  padding: 0 34px 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--surface-soft);
+  font: inherit;
+}
+
+.number-control > span {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  transform: translateY(-50%);
+  pointer-events: none;
 }
 
 .lesson-picker {
@@ -1089,6 +1115,22 @@ p {
                   </label>
                 </div>
               </fieldset>
+
+              <label class="field">
+                <span>每詞重複</span>
+                <div class="number-control">
+                  <input
+                    id="repeat-input"
+                    type="number"
+                    min="1"
+                    max="10"
+                    step="1"
+                    value="2"
+                    inputmode="numeric"
+                  >
+                  <span>遍</span>
+                </div>
+              </label>
             </div>
 
             <div class="start-row">
@@ -3547,6 +3589,7 @@ window.THAI_VOCAB = [
     lessonChecks: [...document.querySelectorAll('input[name="lesson"]')],
     lessonAll: document.getElementById("lesson-all"),
     lessonClear: document.getElementById("lesson-clear"),
+    repeatInput: document.getElementById("repeat-input"),
     poolCount: document.getElementById("pool-count"),
     romanToggle: document.getElementById("roman-toggle"),
     startButton: document.getElementById("start-button"),
@@ -3576,6 +3619,7 @@ window.THAI_VOCAB = [
   const state = {
     lessons: new Set(items.map((item) => item.lesson)),
     order: "mixed",
+    repeat: 2,
     showRoman: true,
     questions: [],
     index: 0,
@@ -3630,6 +3674,11 @@ window.THAI_VOCAB = [
 
   function poolItems() {
     return items.filter((item) => state.lessons.has(item.lesson));
+  }
+
+  function repeatCount() {
+    const value = Number.parseInt(el.repeatInput.value, 10);
+    return Number.isFinite(value) ? Math.min(10, Math.max(1, value)) : 2;
   }
 
   function lessonName(n) {
@@ -3739,7 +3788,8 @@ window.THAI_VOCAB = [
 
   function updatePoolCount() {
     const count = poolItems().length;
-    el.poolCount.textContent = `${count} 個詞條`;
+    const repeat = repeatCount();
+    el.poolCount.textContent = `${count} × ${repeat} = ${count * repeat} 題`;
     el.startButton.disabled = count === 0;
 
     const lessons = [...state.lessons].sort((a, b) => a - b);
@@ -3765,6 +3815,8 @@ window.THAI_VOCAB = [
 
   function startNormalSession() {
     state.order = document.querySelector('input[name="order"]:checked').value;
+    state.repeat = repeatCount();
+    el.repeatInput.value = String(state.repeat);
     state.showRoman = el.romanToggle.checked;
     const pool = poolItems();
     if (!pool.length) return;
@@ -3778,7 +3830,7 @@ window.THAI_VOCAB = [
       : state.lessons.size === 14
         ? "全部課程 · 按課次"
         : `已選 ${state.lessons.size} 課 · 按課次`;
-    beginSession(buildQuestions(pool, pool.length * 2), title);
+    beginSession(buildQuestions(pool, pool.length * state.repeat), title);
   }
 
   function addResult(item, correct, mode, extra = {}) {
@@ -4092,7 +4144,7 @@ window.THAI_VOCAB = [
   function reviewMistakes() {
     const mistakeQuestions = buildQuestions(
       state.mistakes,
-      state.mistakes.length * 2
+      state.mistakes.length * state.repeat
     );
     beginSession(mistakeQuestions, "錯題複習");
   }
@@ -4121,6 +4173,11 @@ window.THAI_VOCAB = [
       checkbox.checked = false;
       state.lessons.delete(Number(checkbox.value));
     });
+    updatePoolCount();
+  });
+  el.repeatInput.addEventListener("input", updatePoolCount);
+  el.repeatInput.addEventListener("change", () => {
+    el.repeatInput.value = String(repeatCount());
     updatePoolCount();
   });
   el.previousButton.addEventListener("click", showPreviousQuestion);
