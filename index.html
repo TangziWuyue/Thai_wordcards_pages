@@ -454,6 +454,12 @@ p {
   line-height: 1.45;
 }
 
+.check-options {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
 .check-control input {
   width: 18px;
   height: 18px;
@@ -1134,10 +1140,16 @@ p {
             </div>
 
             <div class="start-row">
-              <label class="check-control">
-                <input id="roman-toggle" type="checkbox" checked />
-                <span>答案後顯示羅馬注音</span>
-              </label>
+              <div class="check-options">
+                <label class="check-control">
+                  <input id="roman-toggle" type="checkbox" checked />
+                  <span>答案後顯示羅馬注音</span>
+                </label>
+                <label class="check-control">
+                  <input id="auto-advance-toggle" type="checkbox" />
+                  <span>答對自動跳過</span>
+                </label>
+              </div>
               <button id="start-button" class="button button-primary" type="button">
                 開始訓練
                 <span aria-hidden="true">→</span>
@@ -3585,6 +3597,7 @@ window.THAI_VOCAB = [
     repeatInput: document.getElementById("repeat-input"),
     poolCount: document.getElementById("pool-count"),
     romanToggle: document.getElementById("roman-toggle"),
+    autoAdvanceToggle: document.getElementById("auto-advance-toggle"),
     startButton: document.getElementById("start-button"),
     sessionScope: document.getElementById("session-scope"),
     questionCount: document.getElementById("question-count"),
@@ -3614,6 +3627,8 @@ window.THAI_VOCAB = [
     order: "mixed",
     repeat: 2,
     showRoman: true,
+    autoAdvance: false,
+    advanceTimer: null,
     questions: [],
     index: 0,
     viewIndex: 0,
@@ -3793,6 +3808,7 @@ window.THAI_VOCAB = [
   }
 
   function beginSession(list, title) {
+    cancelAutoAdvance();
     state.questions = list;
     state.index = 0;
     state.viewIndex = 0;
@@ -3811,6 +3827,7 @@ window.THAI_VOCAB = [
     state.repeat = repeatCount();
     el.repeatInput.value = String(state.repeat);
     state.showRoman = el.romanToggle.checked;
+    state.autoAdvance = el.autoAdvanceToggle.checked;
     const pool = poolItems();
     if (!pool.length) return;
     const selectedLessons = [...state.lessons].sort((a, b) => a - b);
@@ -3857,7 +3874,29 @@ window.THAI_VOCAB = [
       : "下一題";
   }
 
-  function showFeedback(correct, item) {
+  function cancelAutoAdvance() {
+    if (state.advanceTimer !== null) {
+      clearTimeout(state.advanceTimer);
+      state.advanceTimer = null;
+    }
+  }
+
+  function scheduleAutoAdvance() {
+    cancelAutoAdvance();
+    if (
+      !state.autoAdvance ||
+      !state.answered ||
+      state.viewIndex !== state.index
+    ) {
+      return;
+    }
+    state.advanceTimer = window.setTimeout(() => {
+      state.advanceTimer = null;
+      if (state.answered && state.viewIndex === state.index) nextQuestion();
+    }, 650);
+  }
+
+  function showFeedback(correct, item, allowAutoAdvance = false) {
     el.feedback.hidden = false;
     el.feedback.className = `feedback ${correct ? "is-correct" : "is-wrong"}`;
     el.feedback.innerHTML = correct
@@ -3866,6 +3905,7 @@ window.THAI_VOCAB = [
     el.nextButton.hidden = false;
     el.slipButton.hidden = correct;
     el.nextButton.textContent = nextButtonLabel();
+    if (correct && allowAutoAdvance) scheduleAutoAdvance();
   }
 
   function renderChoice(question, recorded = null) {
@@ -3930,7 +3970,7 @@ window.THAI_VOCAB = [
       question,
       selectedOptionId: option.id,
     });
-    showFeedback(correct, question.item);
+    showFeedback(correct, question.item, true);
   }
 
   function renderType(question, recorded = null) {
@@ -3959,7 +3999,7 @@ window.THAI_VOCAB = [
         typed: "",
         revealed: true,
       });
-      showFeedback(false, question.item);
+      showFeedback(false, question.item, true);
     });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -3972,7 +4012,7 @@ window.THAI_VOCAB = [
         question,
         typed: input.value,
       });
-      showFeedback(correct, question.item);
+      showFeedback(correct, question.item, true);
     });
     if (recorded) {
       input.value = recorded.typed || "";
@@ -4040,12 +4080,14 @@ window.THAI_VOCAB = [
           addResult(question.item, correct, question.type);
           el.nextButton.hidden = false;
           el.nextButton.textContent = nextButtonLabel();
+          if (correct) scheduleAutoAdvance();
         });
       });
     });
   }
 
   function renderQuestion() {
+    cancelAutoAdvance();
     const question = state.questions[state.viewIndex];
     if (!question) {
       finishSession();
@@ -4076,6 +4118,7 @@ window.THAI_VOCAB = [
   }
 
   function nextQuestion() {
+    cancelAutoAdvance();
     if (state.viewIndex < state.index) {
       state.viewIndex += 1;
       renderQuestion();
@@ -4089,12 +4132,14 @@ window.THAI_VOCAB = [
   }
 
   function showPreviousQuestion() {
+    cancelAutoAdvance();
     if (state.viewIndex === 0) return;
     state.viewIndex -= 1;
     renderQuestion();
   }
 
   function retryAsSlip() {
+    cancelAutoAdvance();
     if (!state.answered || el.slipButton.hidden) return;
 
     const current = state.questions[state.index];
@@ -4112,6 +4157,7 @@ window.THAI_VOCAB = [
   }
 
   function finishSession() {
+    cancelAutoAdvance();
     if (el.summaryView.hidden === false) return;
     const answered = state.results.length;
     const accuracy = answered
@@ -4143,6 +4189,7 @@ window.THAI_VOCAB = [
   }
 
   function resetToStart() {
+    cancelAutoAdvance();
     setView(el.startView);
     updatePoolCount();
   }
